@@ -110,7 +110,7 @@ body{background:radial-gradient(ellipse at 86% 6%,rgba(255,208,111,.17),transpar
     <div class="hint" id="queueSummary">No pending records.</div>
     <div class="queueList" id="queueList"></div>
   </section>
-  <div class="foot">APEC HOMES · APEC GALA · ENTRANCE OPERATIONS</div>
+  <div class="foot">APEC HOMES · APEC GALA · ENTRANCE OPERATIONS · SCANNER BUILD V15.6.1</div>
 </main>
 <script>
 'use strict';
@@ -120,7 +120,7 @@ const STORE_ROSTER = 'roster';
 const STORE_QUEUE = 'queue';
 const STORE_META = 'meta';
 const PARENT_ORIGIN = validateParentOrigin_(new URLSearchParams(location.search).get('parentOrigin'));
-const BRIDGE_VERSION = '15';
+const BRIDGE_VERSION = '16';
 const BRIDGE_COMPATIBLE = new URLSearchParams(location.hash.replace(/^#/, '')).get('bridgeVersion') === BRIDGE_VERSION;
 let db = null;
 let scanner = null;
@@ -555,7 +555,7 @@ function receiveParentMessage(event){
 }
 function handshake(){
   if(!PARENT_ORIGIN){byId('staffLine').textContent='Invalid or missing Apps Script launcher origin';setResult('error','OPEN FROM APPROVED LAUNCHER','Close this tab and start the scanner from the Apps Script entrance launcher.');return;}
-  if(!BRIDGE_COMPATIBLE){setResult('error','SCANNER VERSION MISMATCH','Deploy the approved GitHub Pages scanner update and reopen it from the Apps Script launcher.');return;}
+  if(!BRIDGE_COMPATIBLE){setResult('error','SCANNER VERSION MISMATCH','This browser loaded an older or mismatched GitHub Pages scanner. Replace the repository root index.html and sw.js with the matching V15.6.1 files, publish GitHub Pages, clear this site’s cached data/service worker, then reopen from the Apps Script launcher. No check-in has been recorded.');return;}
   if(!window.opener||window.opener.closed){setResult('error','OPEN FROM APPS SCRIPT','This scanner must be opened from the approved Apps Script scanner launcher.');return;}
   parentPost('EVENT_SCANNER_READY',{});
   let tries=0;const timer=setInterval(()=>{if(authenticated||++tries>20||!window.opener||window.opener.closed){clearInterval(timer);return;}parentPost('EVENT_SCANNER_READY',{});},700);
@@ -582,7 +582,7 @@ window.addEventListener('online',()=>{networkStatus();setTimeout(()=>{if(authent
 window.addEventListener('offline',()=>{networkStatus();sendDeviceHeartbeat();});
 window.addEventListener('load',()=>{
   networkStatus();
-  if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=15.6.1',{updateViaCache:'none'}).then(reg=>reg.update().catch(()=>{})).catch(()=>{});
   handshake();
 });
 </script>
