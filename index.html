@@ -37,6 +37,70 @@ body{background:radial-gradient(ellipse at 86% 6%,rgba(255,208,111,.17),transpar
 .brandTagline{text-align:center;color:#f4e8cf;font-size:9px;letter-spacing:2px;margin:4px 0}
 
   </style>
+
+  <style id="scanner-mobile-priority-v15-8">
+    .scannerControls{margin:10px 0 9px;padding:0;overflow:hidden;background:rgba(214,173,87,.045)}
+    .scannerControlsSummary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;padding:13px 14px;min-height:44px;color:var(--gold2);font-size:10px;font-weight:900;letter-spacing:.8px;cursor:pointer;user-select:none}
+    .scannerControlsSummary::-webkit-details-marker{display:none}
+    .scannerControlsSummary::marker{content:""}
+    .controlsSummaryMeta{display:flex;align-items:center;gap:10px;color:#d9c28f;font-size:9px;white-space:nowrap}
+    .controlsChevron{display:inline-grid;place-items:center;width:22px;height:22px;border:1px solid rgba(214,173,87,.35);border-radius:50%;font-size:13px;transition:transform .18s ease}
+    .scannerControls[open] .controlsChevron{transform:rotate(180deg)}
+    .scannerControlsSummary:focus-visible{outline:2px solid var(--gold2);outline-offset:-3px;border-radius:9px}
+    .scannerControlsBody{padding:0 11px 11px;border-top:1px solid rgba(214,173,87,.14)}
+    .scannerControlsBody .laneBox{margin-top:10px}
+    .scannerControlsBody .toolbar{margin-top:9px}
+    .offlineInfoCompact{margin-top:8px;padding:8px 9px;border-radius:8px;background:rgba(2,10,27,.4);border:1px solid rgba(214,173,87,.12);overflow-wrap:anywhere}
+    .quickStart{margin-top:8px;min-height:48px;font-size:11px}
+    .cameraHint{margin:6px 2px 0;text-align:center;color:var(--muted);font-size:10px;line-height:1.35}
+    #reader{position:relative;min-height:230px;margin-top:8px;max-width:100%;overflow:hidden;contain:layout paint;border-radius:12px}
+    #reader video{display:block;width:100%!important;max-width:100%;max-height:42svh;object-fit:cover}
+    #reader canvas{max-width:100%}
+    #groupPanel{margin-top:9px;scroll-margin-top:8px}
+    #result{margin-top:9px}
+    @media(max-width:600px){
+      body{padding:5px 7px;min-height:100svh}
+      .app{padding:9px 10px 11px;border-radius:14px;min-height:calc(100svh - 10px)}
+      header{margin-bottom:4px}
+      .poster{width:34px;height:50px;margin:0 auto 4px}
+      .brand{font-size:8px;letter-spacing:1.8px}
+      .event{font-size:23px;margin:2px 0}
+      .brandTagline{font-size:8px;letter-spacing:1.3px;margin:2px 0}
+      .subtitle{font-size:9px;letter-spacing:.4px}
+      .venue{display:none}
+      .staff,.network,.notice{margin-top:5px;padding:6px 8px;font-size:9px;line-height:1.3}
+      .scannerControls{margin:7px 0 7px}
+      .scannerControlsSummary{min-height:40px;padding:10px 11px;font-size:9px;letter-spacing:.55px}
+      .controlsSummaryMeta{font-size:8px;gap:7px}
+      .scannerControlsBody{padding:0 8px 9px}
+      .laneBox{padding:8px;margin-top:8px}
+      .laneButtons{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+      .laneButtons button{min-height:36px;padding:8px 4px;font-size:9px}
+      .toolbar{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+      .toolbar button{min-height:40px;padding:9px 6px;font-size:9px;line-height:1.2}
+      .quickStart{min-height:44px;margin-top:6px;padding:11px 9px;font-size:10px}
+      .cameraHint{font-size:9px;margin-top:4px}
+      #reader{min-height:clamp(190px,29svh,270px);max-height:39svh;margin-top:6px}
+      #reader video{max-height:39svh}
+      #groupPanel{padding:10px;margin-top:7px}
+      #groupTitle{font-size:17px}
+      #groupPanel .person{padding:9px;margin-top:6px}
+      #groupPanel .person strong{font-size:16px}
+      #groupPanel button{min-height:40px;padding:10px}
+      #result{min-height:58px;padding:10px;margin-top:7px}
+      #result .title{font-size:16px}
+      #result .detail{font-size:11px}
+      #manualFallback{margin-top:8px;padding:10px}
+      .foot{font-size:8px;letter-spacing:1.2px;margin-top:10px}
+    }
+    @media(max-width:380px){
+      .controlsSummaryMeta{gap:4px}
+      .scannerControlsSummary{letter-spacing:.25px}
+      #reader{min-height:190px}
+    }
+    @media(prefers-reduced-motion:reduce){.controlsChevron{transition:none}}
+  </style>
+
 </head>
 <body>
 <main class="app">
@@ -52,38 +116,37 @@ body{background:radial-gradient(ellipse at 86% 6%,rgba(255,208,111,.17),transpar
   <div class="network" id="networkState">Checking network status…</div>
   <div class="notice" id="offlineNotice">OFFLINE MODE: Local roster matching is provisional. Check-ins are saved only on this device and are NOT official until server reconciliation succeeds.</div>
 
-  <section class="laneBox" aria-label="Entrance lane selection">
-    <div class="laneTitle">SELECT ENTRANCE LANE</div>
-    <div class="laneButtons">
-      <button class="active" type="button" data-lane="ALL">ALL CHECK-IN</button>
-      <button class="secondary" type="button" data-lane="CONTRACTOR">CONTRACTORS</button>
-      <button class="secondary" type="button" data-lane="COMMITTEE">COMMITTEE</button>
-      <button class="secondary" type="button" data-lane="ASSISTANCE">ASSISTANCE</button>
+  <details class="panel scannerControls" id="scannerControls">
+    <summary class="scannerControlsSummary">
+      <span>SCANNER CONTROLS &amp; OFFLINE TOOLS</span>
+      <span class="controlsSummaryMeta"><span id="currentLaneLabel">ALL CHECK-IN</span><span class="controlsChevron" aria-hidden="true">▾</span></span>
+    </summary>
+    <div class="scannerControlsBody">
+      <section class="laneBox" aria-label="Entrance lane selection">
+        <div class="laneTitle">SELECT ENTRANCE LANE</div>
+        <div class="laneButtons">
+          <button class="active" type="button" data-lane="ALL">ALL CHECK-IN</button>
+          <button class="secondary" type="button" data-lane="CONTRACTOR">CONTRACTORS</button>
+          <button class="secondary" type="button" data-lane="COMMITTEE">COMMITTEE</button>
+          <button class="secondary" type="button" data-lane="ASSISTANCE">ASSISTANCE</button>
+        </div>
+        <div class="laneHint" id="laneHint">All registered attendees can be checked in at this station. Use Assistance for QR recovery or manual search.</div>
+      </section>
+
+      <div class="toolbar">
+        <button id="downloadRosterButton" class="secondary" type="button" disabled>DOWNLOAD OFFLINE ROSTER</button>
+        <button id="syncQueueButton" class="secondary" type="button" disabled>SYNC PENDING QUEUE</button>
+        <button id="exportQueueButton" class="secondary" type="button">EXPORT QUEUE CSV</button>
+        <button id="queueDetailsButton" class="secondary" type="button">VIEW PENDING QUEUE</button>
+        <button id="clearLocalButton" class="secondary" type="button" disabled>CLEAR LOCAL DATA AFTER EVENT</button>
+      </div>
+      <div class="hint offlineInfoCompact" id="offlineInfo">Offline roster: not downloaded · Pending queue: 0 · Keep this scanner tab open during connection interruptions.</div>
     </div>
-    <div class="laneHint" id="laneHint">All registered attendees can be checked in at this station. Use Assistance for QR recovery or manual search.</div>
-  </section>
-
-  <div class="toolbar">
-    <button id="scanButton" class="wide" type="button" disabled>CONNECTING…</button>
-    <button id="downloadRosterButton" class="secondary" type="button" disabled>DOWNLOAD OFFLINE ROSTER</button>
-    <button id="syncQueueButton" class="secondary" type="button" disabled>SYNC PENDING QUEUE</button>
-    <button id="exportQueueButton" class="secondary" type="button">EXPORT QUEUE CSV</button>
-    <button id="queueDetailsButton" class="secondary" type="button">VIEW PENDING QUEUE</button>
-    <button id="clearLocalButton" class="secondary" type="button" disabled>CLEAR LOCAL DATA AFTER EVENT</button>
-  </div>
-  <div class="hint" id="offlineInfo">Offline roster: not downloaded · Pending queue: 0 · Keep this scanner tab open during connection interruptions.</div>
-
-  <div id="reader"></div>
-
-  <details class="panel" id="manualFallback">
-    <summary>QR NOT WORKING? USE MANUAL CHECK-IN</summary>
-    <div class="hint">Search active Attending registrations. Offline results come from the last downloaded roster and remain provisional until synced.</div>
-    <div class="searchrow"><input id="manualSearchInput" type="search" maxlength="120" placeholder="Name, company, committee/team, or ID"><button class="secondary" id="manualSearchButton" type="button">SEARCH</button></div>
-    <label for="manualLaneFilter">Manual search lane</label><select id="manualLaneFilter" aria-label="Manual search lane"><option value="ALL">All attendees</option><option value="CONTRACTOR">Contractors only</option><option value="COMMITTEE">Committee only</option></select>
-    <select id="manualCandidateSelect" aria-label="Registration search results"><option value="">Search to load attendees</option></select>
-    <button class="secondary" id="manualUseButton" type="button" disabled>CONTINUE MANUAL CHECK-IN</button>
-    <div class="hint" id="manualSearchStatus">Manual search does not bypass server validation when online. Offline selections are tagged as provisional.</div>
   </details>
+
+  <button id="scanButton" class="quickStart wide" type="button" disabled>CONNECTING…</button>
+  <div class="cameraHint" id="cameraHint">Position the attendee QR inside the camera frame.</div>
+  <div id="reader" aria-label="Live QR camera viewfinder"></div>
 
   <section id="groupPanel">
     <div class="title" id="groupTitle">Registrant Verified</div>
@@ -105,12 +168,23 @@ body{background:radial-gradient(ellipse at 86% 6%,rgba(255,208,111,.17),transpar
     <button id="cancelButton" class="secondary" type="button">CANCEL / SCAN AGAIN</button>
   </section>
   <div id="result"><div class="title">Waiting for connection</div><div class="detail">Open this page through the Apps Script entrance scanner launcher. Download the offline roster before doors open.</div></div>
+
+  <details class="panel" id="manualFallback">
+    <summary>QR NOT WORKING? USE MANUAL CHECK-IN</summary>
+    <div class="hint">Search active Attending registrations. Offline results come from the last downloaded roster and remain provisional until synced.</div>
+    <div class="searchrow"><input id="manualSearchInput" type="search" maxlength="120" placeholder="Name, company, committee/team, or ID"><button class="secondary" id="manualSearchButton" type="button">SEARCH</button></div>
+    <label for="manualLaneFilter">Manual search lane</label><select id="manualLaneFilter" aria-label="Manual search lane"><option value="ALL">All attendees</option><option value="CONTRACTOR">Contractors only</option><option value="COMMITTEE">Committee only</option></select>
+    <select id="manualCandidateSelect" aria-label="Registration search results"><option value="">Search to load attendees</option></select>
+    <button class="secondary" id="manualUseButton" type="button" disabled>CONTINUE MANUAL CHECK-IN</button>
+    <div class="hint" id="manualSearchStatus">Manual search does not bypass server validation when online. Offline selections are tagged as provisional.</div>
+  </details>
+
   <section class="panel" id="queuePanel" style="display:none">
     <b style="color:var(--gold2);font-size:11px">LOCAL ATTENDANCE QUEUE</b>
     <div class="hint" id="queueSummary">No pending records.</div>
     <div class="queueList" id="queueList"></div>
   </section>
-  <div class="foot">APEC HOMES · APEC GALA · ENTRANCE OPERATIONS · SCANNER BUILD V15.6.1</div>
+  <div class="foot">APEC HOMES · APEC GALA · ENTRANCE OPERATIONS · SCANNER BUILD V15.8.0</div>
 </main>
 <script>
 'use strict';
@@ -287,6 +361,7 @@ function setEntranceLane(mode){
   });
   const hints={ALL:'All registered attendees can be checked in at this station. Use Assistance for QR recovery or manual search.',CONTRACTOR:'Contractor-only lane. Committee QR codes will be redirected to the Committee lane.',COMMITTEE:'Committee express lane. Committee members have one reserved seat by default and no companion entry.',ASSISTANCE:'Assistance lane: manual search, unreadable QR recovery and registration exceptions.'};
   byId('laneHint').textContent=hints[laneMode];
+  const laneLabel=byId('currentLaneLabel');if(laneLabel)laneLabel.textContent=({ALL:'ALL CHECK-IN',CONTRACTOR:'CONTRACTORS',COMMITTEE:'COMMITTEE',ASSISTANCE:'ASSISTANCE'})[laneMode];
   if(laneMode==='ASSISTANCE'){byId('manualFallback').open=true;byId('manualSearchInput').focus();}
   const filter=byId('manualLaneFilter');if(filter)filter.value=laneMode==='ASSISTANCE'?'ALL':laneMode;
 }
@@ -324,7 +399,7 @@ function renderRegistrant(record,mode,method){
   byId('groupPanel').style.display='block';
   byId('scanButton').style.display='none';
 }
-function clearActive(){activeRecord=null;activeQueueId='';activeMode='ONLINE';activeMethod='QR';busy=false;byId('groupPanel').style.display='none';byId('scanButton').style.display='block';byId('scanButton').textContent=cameraRunning?'CAMERA ACTIVE · READY FOR NEXT QR':'START LIVE CAMERA SCANNER';byId('scanButton').disabled=!authenticated||cameraRunning;}
+function clearActive(){activeRecord=null;activeQueueId='';activeMode='ONLINE';activeMethod='QR';busy=false;byId('groupPanel').style.display='none';byId('scanButton').style.display='block';byId('scanButton').textContent=cameraRunning?'CAMERA ACTIVE · READY FOR NEXT QR':'START LIVE CAMERA SCANNER';byId('scanButton').disabled=!authenticated||cameraRunning;if(cameraRunning){const c=byId('scannerControls');if(c)c.open=false;}}
 function showAlready(response){
   const committee=response.registrationType==='COMMITTEE';
   const actual=Array.isArray(response.companions)?response.companions.filter(Boolean):(Array.isArray(response.checkedInCompanionNames)?response.checkedInCompanionNames.filter(Boolean):[]);
@@ -511,7 +586,10 @@ async function startCamera(){
   try{
     scanner=new Html5Qrcode('reader');
     await scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:250,height:250},aspectRatio:1.0},handleQr,()=>{});
-    cameraRunning=true;byId('scanButton').textContent='CAMERA ACTIVE';byId('scanButton').disabled=true;sendDeviceHeartbeat();setResult('success','CAMERA READY',navigator.onLine?'Scan an attendee QR code.':'Offline queue is active; locally matched scans are provisional.');
+    cameraRunning=true;byId('scanButton').textContent='CAMERA ACTIVE · READY FOR NEXT QR';byId('scanButton').disabled=true;
+    const controls=byId('scannerControls');if(controls)controls.open=false;
+    byId('cameraHint').textContent='Camera active · Hold the QR steady inside the frame.';
+    sendDeviceHeartbeat();setResult('success','CAMERA READY',navigator.onLine?'Scan an attendee QR code.':'Offline queue is active; locally matched scans are provisional.');
   }catch(err){byId('scanButton').disabled=false;byId('scanButton').textContent='RETRY CAMERA';setResult('error','CAMERA COULD NOT START',explainCameraError(err));}
 }
 function explainCameraError(e){const m=String(e&&e.message||e);if(/NotAllowedError|Permission/i.test(m))return 'Camera permission was denied. Allow camera access for this GitHub Pages site.';if(/NotFoundError|DevicesNotFoundError/i.test(m))return 'No camera was found on this device.';if(/NotReadableError|TrackStartError/i.test(m))return 'The camera may be in use by another app. Close other camera apps and retry.';return m;}
@@ -531,7 +609,7 @@ async function sendDeviceHeartbeat(){
     const queue=await getQueueAll();
     const pending=queue.filter(q=>q.status==='PENDING'||q.status==='SENDING').length;
     const review=queue.filter(q=>q.status==='NEEDS_REVIEW').length;
-    const payload={deviceId:getScannerDeviceId(),scannerBuild:'V15.6-COMPANIONS',networkOnline:navigator.onLine===true,cameraActive:cameraRunning,queuePending:pending,queueReview:review,rosterCount:Number(lastRosterMeta&&lastRosterMeta.count||0),rosterGeneratedAt:String(lastRosterMeta&&lastRosterMeta.generatedAt||''),lastSuccessfulCheckInAt:lastSuccessfulCheckInAt,storagePersisted:localStoragePersisted};
+    const payload={deviceId:getScannerDeviceId(),scannerBuild:'V15.8.0-MOBILE-CONTROLS',networkOnline:navigator.onLine===true,cameraActive:cameraRunning,queuePending:pending,queueReview:review,rosterCount:Number(lastRosterMeta&&lastRosterMeta.count||0),rosterGeneratedAt:String(lastRosterMeta&&lastRosterMeta.generatedAt||''),lastSuccessfulCheckInAt:lastSuccessfulCheckInAt,storagePersisted:localStoragePersisted};
     await parentRequest('EVENT_DEVICE_HEARTBEAT','EVENT_DEVICE_HEARTBEAT_RESULT',{payload:payload},12000);
   }catch(e){/* heartbeat is monitoring-only and must never block check-in */}
   finally{heartbeatBusy=false;}
@@ -563,6 +641,7 @@ function handshake(){
 async function toggleQueuePanel(){const panel=byId('queuePanel');panel.style.display=panel.style.display==='block'?'none':'block';await updateQueueUI();}
 
 byId('scanButton').addEventListener('click',startCamera);
+byId('scannerControls').addEventListener('toggle',()=>{const summary=byId('scannerControls').querySelector('summary');if(summary)summary.setAttribute('aria-label',byId('scannerControls').open?'Hide scanner controls and offline tools':'Show scanner controls and offline tools');});
 byId('downloadRosterButton').addEventListener('click',downloadOfflineRoster);
 byId('syncQueueButton').addEventListener('click',syncOfflineQueue);
 byId('exportQueueButton').addEventListener('click',exportQueueCsv);
@@ -582,7 +661,7 @@ window.addEventListener('online',()=>{networkStatus();setTimeout(()=>{if(authent
 window.addEventListener('offline',()=>{networkStatus();sendDeviceHeartbeat();});
 window.addEventListener('load',()=>{
   networkStatus();
-  if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=15.6.1',{updateViaCache:'none'}).then(reg=>reg.update().catch(()=>{})).catch(()=>{});
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=15.8.0',{updateViaCache:'none'}).then(reg=>reg.update().catch(()=>{})).catch(()=>{});
   handshake();
 });
 </script>
