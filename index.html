@@ -7,7 +7,8 @@
   <meta name="description" content="APEC Gala entrance attendance scanner">
   <link rel="manifest" href="./manifest.webmanifest">
   <title>APEC Gala · Entrance Scanner</title>
-  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+  <script defer src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"
+  onerror="(function(){if(window.__apecQrFallbackRequested)return;window.__apecQrFallbackRequested=true;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js';s.onload=function(){window.__apecQrLibraryFallbackLoaded=true;};s.onerror=function(){window.__apecQrLibraryLoadFailed=true;};document.head.appendChild(s);})();"></script>
   <style>
     :root{--night:#050b1b;--navy:#091735;--gold:#d6ad57;--gold2:#f6df9a;--cream:#fff8e8;--muted:#b9c1d0;--line:rgba(214,173,87,.32);--green:#9ad0aa;--red:#efb7ae}
     *{box-sizing:border-box}body{margin:0;padding:16px;min-height:100vh;background:radial-gradient(circle at 86% 6%,rgba(244,190,88,.18),transparent 12rem),linear-gradient(145deg,#030816,#091735 55%,#030817);color:var(--cream);font-family:Arial,Helvetica,sans-serif}
@@ -38,69 +39,18 @@ body{background:radial-gradient(ellipse at 86% 6%,rgba(255,208,111,.17),transpar
 
   </style>
 
-  <style id="scanner-mobile-priority-v15-8">
-    .scannerControls{margin:10px 0 9px;padding:0;overflow:hidden;background:rgba(214,173,87,.045)}
-    .scannerControlsSummary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;padding:13px 14px;min-height:44px;color:var(--gold2);font-size:10px;font-weight:900;letter-spacing:.8px;cursor:pointer;user-select:none}
-    .scannerControlsSummary::-webkit-details-marker{display:none}
-    .scannerControlsSummary::marker{content:""}
-    .controlsSummaryMeta{display:flex;align-items:center;gap:10px;color:#d9c28f;font-size:9px;white-space:nowrap}
-    .controlsChevron{display:inline-grid;place-items:center;width:22px;height:22px;border:1px solid rgba(214,173,87,.35);border-radius:50%;font-size:13px;transition:transform .18s ease}
-    .scannerControls[open] .controlsChevron{transform:rotate(180deg)}
-    .scannerControlsSummary:focus-visible{outline:2px solid var(--gold2);outline-offset:-3px;border-radius:9px}
-    .scannerControlsBody{padding:0 11px 11px;border-top:1px solid rgba(214,173,87,.14)}
-    .scannerControlsBody .laneBox{margin-top:10px}
-    .scannerControlsBody .toolbar{margin-top:9px}
-    .offlineInfoCompact{margin-top:8px;padding:8px 9px;border-radius:8px;background:rgba(2,10,27,.4);border:1px solid rgba(214,173,87,.12);overflow-wrap:anywhere}
-    .quickStart{margin-top:8px;min-height:48px;font-size:11px}
-    .cameraHint{margin:6px 2px 0;text-align:center;color:var(--muted);font-size:10px;line-height:1.35}
-    #reader{position:relative;min-height:230px;margin-top:8px;max-width:100%;overflow:hidden;contain:layout paint;border-radius:12px}
-    #reader video{display:block;width:100%!important;max-width:100%;max-height:42svh;object-fit:cover}
-    #reader canvas{max-width:100%}
-    #groupPanel{margin-top:9px;scroll-margin-top:8px}
-    #result{margin-top:9px}
-    @media(max-width:600px){
-      body{padding:5px 7px;min-height:100svh}
-      .app{padding:9px 10px 11px;border-radius:14px;min-height:calc(100svh - 10px)}
-      header{margin-bottom:4px}
-      .poster{width:34px;height:50px;margin:0 auto 4px}
-      .brand{font-size:8px;letter-spacing:1.8px}
-      .event{font-size:23px;margin:2px 0}
-      .brandTagline{font-size:8px;letter-spacing:1.3px;margin:2px 0}
-      .subtitle{font-size:9px;letter-spacing:.4px}
-      .venue{display:none}
-      .staff,.network,.notice{margin-top:5px;padding:6px 8px;font-size:9px;line-height:1.3}
-      .scannerControls{margin:7px 0 7px}
-      .scannerControlsSummary{min-height:40px;padding:10px 11px;font-size:9px;letter-spacing:.55px}
-      .controlsSummaryMeta{font-size:8px;gap:7px}
-      .scannerControlsBody{padding:0 8px 9px}
-      .laneBox{padding:8px;margin-top:8px}
-      .laneButtons{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-      .laneButtons button{min-height:36px;padding:8px 4px;font-size:9px}
-      .toolbar{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-      .toolbar button{min-height:40px;padding:9px 6px;font-size:9px;line-height:1.2}
-      .quickStart{min-height:44px;margin-top:6px;padding:11px 9px;font-size:10px}
-      .cameraHint{font-size:9px;margin-top:4px}
-      #reader{min-height:clamp(190px,29svh,270px);max-height:39svh;margin-top:6px}
-      #reader video{max-height:39svh}
-      #groupPanel{padding:10px;margin-top:7px}
-      #groupTitle{font-size:17px}
-      #groupPanel .person{padding:9px;margin-top:6px}
-      #groupPanel .person strong{font-size:16px}
-      #groupPanel button{min-height:40px;padding:10px}
-      #result{min-height:58px;padding:10px;margin-top:7px}
-      #result .title{font-size:16px}
-      #result .detail{font-size:11px}
-      #manualFallback{margin-top:8px;padding:10px}
-      .foot{font-size:8px;letter-spacing:1.2px;margin-top:10px}
-    }
-    @media(max-width:380px){
-      .controlsSummaryMeta{gap:4px}
-      .scannerControlsSummary{letter-spacing:.25px}
-      #reader{min-height:190px}
-    }
-    @media(prefers-reduced-motion:reduce){.controlsChevron{transition:none}}
-  </style>
+  <link rel="stylesheet" href="./SCANNER_MOBILE_LAYOUT_V15_8.css?v=15.10.0">
 
+
+  <style id="ios-camera-compat-v15-10">
+    #iosCameraHint{display:none;margin:8px 2px;padding:9px 10px;border:1px solid rgba(214,173,87,.25);border-radius:8px;background:rgba(214,173,87,.07);color:#e9dfca;font-size:10px;line-height:1.5}
+    #iosCameraHint.visible{display:block}
+    #photoScanButton{display:none;margin-top:8px;min-height:44px}
+    #qrPhotoInput{display:none!important}
+    #reader video{display:block!important;max-width:100%!important;object-fit:cover!important}
+    #reader video[playsinline]{border-radius:10px}
+    .camera-diagnostic{font-size:10px;color:#c5cfdd;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+  </style>
 </head>
 <body>
 <main class="app">
@@ -145,8 +95,22 @@ body{background:radial-gradient(ellipse at 86% 6%,rgba(255,208,111,.17),transpar
   </details>
 
   <button id="scanButton" class="quickStart wide" type="button" disabled>CONNECTING…</button>
+  <div id="activeScanControls" class="activeScanControls" hidden aria-label="Active camera controls">
+    <label for="activeLaneSelect">ACTIVE ENTRANCE LANE</label>
+    <select id="activeLaneSelect" aria-label="Change active entrance lane">
+      <option value="ALL">All check-in</option>
+      <option value="CONTRACTOR">Contractors</option>
+      <option value="COMMITTEE">Committee</option>
+      <option value="ASSISTANCE">Assistance</option>
+    </select>
+    <button id="torchButton" class="secondary" type="button" disabled>TURN ON TORCH</button>
+    <button id="stopCameraButton" class="danger" type="button">STOP CAMERA</button>
+  </div>
   <div class="cameraHint" id="cameraHint">Position the attendee QR inside the camera frame.</div>
   <div id="reader" aria-label="Live QR camera viewfinder"></div>
+  <div id="iosCameraHint">iPhone tip: allow Camera access for this site and keep this page open in a full browser tab. If live preview is unavailable, use the camera-photo fallback below.</div>
+  <input id="qrPhotoInput" type="file" accept="image/*" capture="environment" aria-label="Take or choose a QR code photo">
+  <button id="photoScanButton" class="secondary wide" type="button">SCAN QR USING IPHONE CAMERA / PHOTO</button>
 
   <section id="groupPanel">
     <div class="title" id="groupTitle">Registrant Verified</div>
@@ -184,8 +148,9 @@ body{background:radial-gradient(ellipse at 86% 6%,rgba(255,208,111,.17),transpar
     <div class="hint" id="queueSummary">No pending records.</div>
     <div class="queueList" id="queueList"></div>
   </section>
-  <div class="foot">APEC HOMES · APEC GALA · ENTRANCE OPERATIONS · SCANNER BUILD V15.8.0</div>
+  <div class="foot">APEC HOMES · APEC GALA · ENTRANCE OPERATIONS · SCANNER BUILD V15.10.0</div>
 </main>
+<script src="./SCANNER_MOBILE_LAYOUT_V15_8.js?v=15.10.0"></script>
 <script>
 'use strict';
 const DB_NAME = 'apec-gala-scanner-offline';
@@ -202,6 +167,8 @@ let authenticated = false;
 let staffName = '';
 let scannerTokenInMemory = '';
 let cameraRunning = false;
+let torchEnabled = false;
+let confirmSubmitting = false;
 let busy = false;
 let activeRecord = null;
 let activeMethod = 'QR';
@@ -237,7 +204,64 @@ function validateParentOrigin_(value) {
 }
 function makeId() { return (window.crypto && window.crypto.randomUUID) ? window.crypto.randomUUID() : Date.now().toString(36)+'-'+Math.random().toString(36).slice(2); }
 function byId(id) { const el=document.getElementById(id); if(!el) throw new Error('Required scanner element missing: '+id); return el; }
-function setResult(type,title,details) { const el=byId('result'); el.className=type||''; el.replaceChildren(); const h=document.createElement('div');h.className='title';h.textContent=title||'';const p=document.createElement('div');p.className='detail';p.textContent=details||'';el.append(h,p); }
+function isAppleMobileBrowser(){
+  const ua=String(navigator.userAgent||'');
+  return /iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&Number(navigator.maxTouchPoints||0)>1);
+}
+function cameraCapabilityMessage(){
+  if(!window.isSecureContext)return 'This scanner is not running in a secure HTTPS context. Reopen it from the approved HTTPS Apps Script launcher.';
+  if(window.top!==window.self)return 'The scanner is embedded inside another page. Open the scanner as a full browser tab so the browser can grant camera access.';
+  if(!navigator.mediaDevices||typeof navigator.mediaDevices.getUserMedia!=='function')return 'This browser context does not expose camera access. On iPhone, open the scanner directly in Safari or the Chrome app—not inside Google Sheets, Gmail, Viber, Messenger, or another in-app browser. Update iOS if it is older than iOS 15.1.';
+  return '';
+}
+function cameraDiagnosticText(error){
+  const name=String(error&&error.name||'UnknownError');
+  const message=String(error&&error.message||error||'No additional browser message.');
+  return 'Browser: '+(isAppleMobileBrowser()?'iPhone/iPad browser (WebKit-based context)':'Other browser')+'\nSecure HTTPS: '+(window.isSecureContext?'yes':'no')+'\nTop-level page: '+(window.top===window.self?'yes':'no')+'\nCamera API: '+(navigator.mediaDevices&&typeof navigator.mediaDevices.getUserMedia==='function'?'available':'unavailable')+'\nError: '+name+'\nDetails: '+message;
+}
+function revealPhotoScanFallback(message){
+  const button=byId('photoScanButton');
+  button.style.display='block';
+  if(isAppleMobileBrowser())byId('iosCameraHint').classList.add('visible');
+  if(message)byId('cameraHint').textContent=message;
+}
+function prepareInlineCameraVideo(video){
+  if(!video)return;
+  video.setAttribute('playsinline','');
+  video.setAttribute('webkit-playsinline','');
+  video.setAttribute('autoplay','');
+  video.setAttribute('muted','');
+  video.muted=true;
+  video.autoplay=true;
+  video.controls=false;
+  try{video.disablePictureInPicture=true;}catch(e){}
+}
+async function startWithInlinePlayback(startFn){
+  if(!isAppleMobileBrowser())return startFn();
+  const proto=window.HTMLMediaElement&&HTMLMediaElement.prototype;
+  if(!proto||typeof proto.play!=='function')return startFn();
+  const originalPlay=proto.play;
+  function inlinePlay(){
+    if(this&&String(this.tagName||'').toUpperCase()==='VIDEO'&&this.closest&&this.closest('#reader'))prepareInlineCameraVideo(this);
+    return originalPlay.apply(this,arguments);
+  }
+  try{proto.play=inlinePlay;}catch(e){return startFn();}
+  try{return await startFn();}
+  finally{if(proto.play===inlinePlay){try{proto.play=originalPlay;}catch(e){}}}
+}
+function setResult(type,title,details,recoveryLane) {
+  const el=byId('result');el.className=type||'';el.replaceChildren();
+  const h=document.createElement('div');h.className='title';h.textContent=title||'';
+  const p=document.createElement('div');p.className='detail';p.textContent=details||'';el.append(h,p);
+  if(recoveryLane==='CONTRACTOR'||recoveryLane==='COMMITTEE'){
+    const action=document.createElement('button');action.type='button';action.className='laneRecoveryButton';
+    action.textContent='SWITCH TO '+(recoveryLane==='COMMITTEE'?'COMMITTEE':'CONTRACTOR')+' LANE';
+    action.addEventListener('click',()=>{setEntranceLane(recoveryLane);setResult('info','LANE UPDATED', 'Entrance lane changed to '+(recoveryLane==='COMMITTEE'?'Committee':'Contractor')+'. Scan the QR again.');if(cameraRunning)byId('reader').scrollIntoView({behavior:'smooth',block:'center'});});
+    el.appendChild(action);
+  }
+}
+function scannerHaptic(kind){if(window.APECScannerMobile)window.APECScannerMobile.vibrate(kind);}
+function focusVerifiedGroup(){if(window.APECScannerMobile)window.APECScannerMobile.focusVerifiedGroup(byId('groupPanel'),byId('confirmButton'));}
 function networkStatus() {
   const online = navigator.onLine !== false;
   const el=byId('networkState');el.className=online?'network':'network offline';
@@ -362,6 +386,7 @@ function setEntranceLane(mode){
   const hints={ALL:'All registered attendees can be checked in at this station. Use Assistance for QR recovery or manual search.',CONTRACTOR:'Contractor-only lane. Committee QR codes will be redirected to the Committee lane.',COMMITTEE:'Committee express lane. Committee members have one reserved seat by default and no companion entry.',ASSISTANCE:'Assistance lane: manual search, unreadable QR recovery and registration exceptions.'};
   byId('laneHint').textContent=hints[laneMode];
   const laneLabel=byId('currentLaneLabel');if(laneLabel)laneLabel.textContent=({ALL:'ALL CHECK-IN',CONTRACTOR:'CONTRACTORS',COMMITTEE:'COMMITTEE',ASSISTANCE:'ASSISTANCE'})[laneMode];
+  if(window.APECScannerMobile)window.APECScannerMobile.updateActiveLane(laneMode);
   if(laneMode==='ASSISTANCE'){byId('manualFallback').open=true;byId('manualSearchInput').focus();}
   const filter=byId('manualLaneFilter');if(filter)filter.value=laneMode==='ASSISTANCE'?'ALL':laneMode;
 }
@@ -398,6 +423,8 @@ function renderRegistrant(record,mode,method){
   byId('groupTitle').textContent=(mode==='OFFLINE'?'Offline Local Match · ':'')+(isCommittee?'Committee Member':'Contractor')+(method==='MANUAL'?' · Manual':' Verified');
   byId('groupPanel').style.display='block';
   byId('scanButton').style.display='none';
+  scannerHaptic('verified');
+  focusVerifiedGroup();
 }
 function clearActive(){activeRecord=null;activeQueueId='';activeMode='ONLINE';activeMethod='QR';busy=false;byId('groupPanel').style.display='none';byId('scanButton').style.display='block';byId('scanButton').textContent=cameraRunning?'CAMERA ACTIVE · READY FOR NEXT QR':'START LIVE CAMERA SCANNER';byId('scanButton').disabled=!authenticated||cameraRunning;if(cameraRunning){const c=byId('scannerControls');if(c)c.open=false;}}
 function showAlready(response){
@@ -415,7 +442,7 @@ async function resolveOfflineQr(qrText,method){
   const id=extractRegistrationId(qrText);if(!id){setResult('error','QR NOT RECOGNIZED OFFLINE','This QR format cannot be matched to the downloaded roster. Reconnect or use manual check-in.');return;}
   const record=await getRoster(id);if(!record){setResult('error','NOT IN OFFLINE ROSTER','This Registration ID is not included in the roster stored on this device. Reconnect and refresh the roster, or use the assistance lane.');return;}
   if(record.checkedIn){showAlready(Object.assign({},record,{timestamp:record.checkedInAt,companions:record.checkedInCompanionNames||[]}));return;}
-  if(!laneMatches(record)){setResult('warning','WRONG ENTRANCE LANE',(record.registrationType==='COMMITTEE'?'[COMMITTEE MEMBER] ':'[CONTRACTOR] ')+(record.name||id)+' should proceed to the '+(record.registrationType==='COMMITTEE'?'Committee':'Contractor')+' lane. No attendance was saved.');return;}
+  if(!laneMatches(record)){const targetLane=String(record.registrationType||'CONTRACTOR').toUpperCase()==='COMMITTEE'?'COMMITTEE':'CONTRACTOR';setResult('warning','WRONG ENTRANCE LANE',(targetLane==='COMMITTEE'?'[COMMITTEE MEMBER] ':'[CONTRACTOR] ')+(record.name||id)+' should proceed to the '+(targetLane==='COMMITTEE'?'Committee':'Contractor')+' lane. No attendance was saved.',targetLane);return;}
   const queued=await getQueueByReg(id);if(queued){setResult('warning','ALREADY QUEUED ON THIS DEVICE',(record.name||id)+' is already waiting for server reconciliation. Do not create another local check-in.');return;}
   renderRegistrant(record,'OFFLINE',method||'QR');setResult('warning','PROVISIONAL OFFLINE MATCH','Matched from the last downloaded roster. This is not an official attendance record until the online server accepts the queued check-in.');
 }
@@ -427,7 +454,7 @@ async function handleQr(decodedText){
   try{
     const response=await parentRequest('EVENT_GROUP_PREPARE','EVENT_GROUP_PREPARE_RESULT',{qrText:decodedText},38000);
     if(response.status==='VERIFIED'){
-      if(!laneMatches(response)){setResult('warning','WRONG ENTRANCE LANE',(response.registrationType==='COMMITTEE'?'[COMMITTEE MEMBER] ':'[CONTRACTOR] ')+response.name+' should proceed to the '+(response.registrationType==='COMMITTEE'?'Committee':'Contractor')+' lane. No attendance was saved.');return;}
+      if(!laneMatches(response)){const targetLane=String(response.registrationType||'CONTRACTOR').toUpperCase()==='COMMITTEE'?'COMMITTEE':'CONTRACTOR';setResult('warning','WRONG ENTRANCE LANE',(targetLane==='COMMITTEE'?'[COMMITTEE MEMBER] ':'[CONTRACTOR] ')+response.name+' should proceed to the '+(targetLane==='COMMITTEE'?'Committee':'Contractor')+' lane. No attendance was saved.',targetLane);return;}
       renderRegistrant(response,'ONLINE','QR');const committee=response.registrationType==='COMMITTEE';
       setResult('success',committee?'[COMMITTEE MEMBER] VERIFIED':'CONTRACTOR VERIFIED',response.name+'\n'+(committee?'Committee / Team: '+(response.committeeTeam||'Committee'):response.company)+'\nServer verification completed in '+(response.serverMs||'—')+' ms.');
     }else if(response.status==='ALREADY_CHECKED_IN'){showAlready(response);clearActive();}
@@ -458,37 +485,53 @@ function updateCompanionControls(){
 }
 function readCompanions(){return Array.from(document.querySelectorAll('#companionRows input')).map(x=>x.value.trim());}
 async function confirmGroup(){
-  if(!activeRecord||busy)return;
-  const names=readCompanions();const max=Math.max(0,Number(activeRecord.maxCompanions!=null?activeRecord.maxCompanions:Number(activeRecord.reservedSeats||1)-1));
-  if(names.length>max){setResult('error','COMPANION LIMIT EXCEEDED','Maximum permitted companions for this registration: '+max+'.');return;}
-  if(names.some(n=>!n)){setResult('error','COMPANION NAME REQUIRED','Complete every companion name or remove the empty row.');return;}
-  const committee=String(activeRecord.registrationType||'CONTRACTOR').toUpperCase()==='COMMITTEE';
-  if(!confirm(committee?'Confirm committee attendance for '+activeRecord.name+' · '+(activeRecord.committeeTeam||'Committee')+'?': 'Confirm attendance for '+activeRecord.name+' and '+names.length+' companion(s)?'))return;
-  const queueItem={queueId:makeId(),registrationId:activeRecord.registrationId,registrationRow:Number(activeRecord.registrationRow||0),registrationType:committee?'COMMITTEE':'CONTRACTOR',committeeTeam:activeRecord.committeeTeam||'',name:activeRecord.name||'',company:activeRecord.company||'',companionNames:names,method:activeMethod,queuedAt:new Date().toISOString(),status:navigator.onLine&&activeMode==='ONLINE'?'SENDING':'PENDING',lastError:''};
-  const existing=await getQueueByReg(queueItem.registrationId);if(existing){setResult('warning','ALREADY QUEUED','This attendee already has a saved local queue record. Sync or review it instead of creating another.');return;}
-  await saveQueue(queueItem);activeQueueId=queueItem.queueId;await updateQueueUI();
-  if(activeMode==='OFFLINE'||!navigator.onLine){
-    const local=await getRoster(queueItem.registrationId);if(local){local.queuedForSync=true;await dbRequest(STORE_ROSTER,'readwrite','put',local);}
-    setResult('warning','OFFLINE CHECK-IN QUEUED · NOT YET OFFICIAL',queueItem.name+'\n'+(committee?'[COMMITTEE MEMBER] · '+queueItem.committeeTeam:queueItem.company)+'\nSaved locally on this device at '+new Date(queueItem.queuedAt).toLocaleTimeString()+'. The record will count only after successful server reconciliation.');
-    clearActive();return;
-  }
-  busy=true;byId('confirmButton').disabled=true;setResult('info','SAVING ATTENDANCE','Writing one protected Attendance row. The offline recovery copy is already saved on this device.');
+  if(!activeRecord||busy||confirmSubmitting)return;
+  confirmSubmitting=true;
+  const confirmButton=byId('confirmButton');
+  confirmButton.disabled=true;
   try{
-    const response=await parentRequest('EVENT_GROUP_COMPLETE','EVENT_GROUP_COMPLETE_RESULT',{payload:{registrationId:queueItem.registrationId,registrationRow:queueItem.registrationRow,companionNames:names,method:queueItem.method,queueId:queueItem.queueId}},80000);
-    if(response.status==='SUCCESS'||response.status==='ALREADY_CHECKED_IN'){
-      await deleteQueue(queueItem.registrationId);lastSuccessfulCheckInAt=response.timestamp||new Date().toISOString();try{localStorage.setItem('eaLastSuccessfulCheckInAt',lastSuccessfulCheckInAt);}catch(e){};const local=await getRoster(queueItem.registrationId);if(local){local.checkedIn=true;local.checkedInAt=response.timestamp||new Date().toISOString();local.queuedForSync=false;await dbRequest(STORE_ROSTER,'readwrite','put',local);}
-      await updateQueueUI();
-      const title=response.status==='ALREADY_CHECKED_IN'?'ALREADY CHECKED IN':(committee?'[COMMITTEE MEMBER] CHECK-IN COMPLETE':'GROUP CHECK-IN COMPLETE');
-      setResult(response.status==='SUCCESS'?'success':'warning',title,(committee?'[COMMITTEE MEMBER] · '+(response.committeeTeam||queueItem.committeeTeam):response.company)+'\n'+response.name+'\nTotal people: '+(response.totalPeople||1)+'\n'+(committee?'Raffle: Not Applicable':'Raffle ticket: '+(response.raffleTicketNumber||'—'))+'\nRecorded by: '+(response.checkedInBy||staffName));
-      clearActive();
-    }else{
-      queueItem.status=(response.status==='BUSY'||response.status==='TEMPORARY_ERROR'||response.status==='TIMEOUT')?'PENDING':'NEEDS_REVIEW';queueItem.lastError=response.message||response.status||'Server did not confirm attendance.';await saveQueue(queueItem);await updateQueueUI();
-      setResult('warning','CHECK-IN NOT CONFIRMED · SAVED LOCALLY',queueItem.lastError+'\nDo not assume attendance was saved. Reconciliation will check for an existing server record before writing.');
+    const names=readCompanions();
+    const max=Math.max(0,Number(activeRecord.maxCompanions!=null?activeRecord.maxCompanions:Number(activeRecord.reservedSeats||1)-1));
+    if(names.length>max){setResult('error','COMPANION LIMIT EXCEEDED','Maximum permitted companions for this registration: '+max+'.');return;}
+    if(names.some(n=>!n)){setResult('error','COMPANION NAME REQUIRED','Complete every companion name or remove the empty row. Your entries have been preserved.');return;}
+    const committee=String(activeRecord.registrationType||'CONTRACTOR').toUpperCase()==='COMMITTEE';
+    if(!confirm(committee?'Confirm committee attendance for '+activeRecord.name+' · '+(activeRecord.committeeTeam||'Committee')+'?': 'Confirm attendance for '+activeRecord.name+' and '+names.length+' companion(s)?'))return;
+    const queueItem={queueId:makeId(),registrationId:activeRecord.registrationId,registrationRow:Number(activeRecord.registrationRow||0),registrationType:committee?'COMMITTEE':'CONTRACTOR',committeeTeam:activeRecord.committeeTeam||'',name:activeRecord.name||'',company:activeRecord.company||'',companionNames:names,method:activeMethod,queuedAt:new Date().toISOString(),status:navigator.onLine&&activeMode==='ONLINE'?'SENDING':'PENDING',lastError:''};
+    const existing=await getQueueByReg(queueItem.registrationId);
+    if(existing){setResult('warning','ALREADY QUEUED','This attendee already has a saved local queue record. Sync or review it instead of creating another.');return;}
+    await saveQueue(queueItem);activeQueueId=queueItem.queueId;await updateQueueUI();
+    if(activeMode==='OFFLINE'||!navigator.onLine){
+      const local=await getRoster(queueItem.registrationId);if(local){local.queuedForSync=true;await dbRequest(STORE_ROSTER,'readwrite','put',local);}
+      setResult('warning','OFFLINE CHECK-IN QUEUED · NOT YET OFFICIAL',queueItem.name+'\n'+(committee?'[COMMITTEE MEMBER] · '+queueItem.committeeTeam:queueItem.company)+'\nSaved locally on this device at '+new Date(queueItem.queuedAt).toLocaleTimeString()+'. The record will count only after successful server reconciliation.');
+      scannerHaptic('queued');clearActive();return;
     }
+    busy=true;
+    setResult('info','SAVING ATTENDANCE','Writing one protected Attendance row. The offline recovery copy is already saved on this device.');
+    try{
+      const response=await parentRequest('EVENT_GROUP_COMPLETE','EVENT_GROUP_COMPLETE_RESULT',{payload:{registrationId:queueItem.registrationId,registrationRow:queueItem.registrationRow,companionNames:names,method:queueItem.method,queueId:queueItem.queueId}},80000);
+      if(response.status==='SUCCESS'||response.status==='ALREADY_CHECKED_IN'){
+        await deleteQueue(queueItem.registrationId);lastSuccessfulCheckInAt=response.timestamp||new Date().toISOString();try{localStorage.setItem('eaLastSuccessfulCheckInAt',lastSuccessfulCheckInAt);}catch(e){};const local=await getRoster(queueItem.registrationId);if(local){local.checkedIn=true;local.checkedInAt=response.timestamp||new Date().toISOString();local.queuedForSync=false;await dbRequest(STORE_ROSTER,'readwrite','put',local);}
+        await updateQueueUI();
+        const title=response.status==='ALREADY_CHECKED_IN'?'ALREADY CHECKED IN':(committee?'[COMMITTEE MEMBER] CHECK-IN COMPLETE':'GROUP CHECK-IN COMPLETE');
+        setResult(response.status==='SUCCESS'?'success':'warning',title,(committee?'[COMMITTEE MEMBER] · '+(response.committeeTeam||queueItem.committeeTeam):response.company)+'\n'+response.name+'\nTotal people: '+(response.totalPeople||1)+'\n'+(committee?'Raffle: Not Applicable':'Raffle ticket: '+(response.raffleTicketNumber||'—'))+'\nRecorded by: '+(response.checkedInBy||staffName));
+        scannerHaptic('success');clearActive();
+      }else{
+        queueItem.status=(response.status==='BUSY'||response.status==='TEMPORARY_ERROR'||response.status==='TIMEOUT')?'PENDING':'NEEDS_REVIEW';queueItem.lastError=response.message||response.status||'Server did not confirm attendance.';await saveQueue(queueItem);await updateQueueUI();
+        setResult('warning','CHECK-IN NOT CONFIRMED · SAVED LOCALLY',queueItem.lastError+'\nDo not assume attendance was saved. Reconciliation will check for an existing server record before writing. Your companion entries remain available above.');
+        scannerHaptic('warning');
+      }
+    }catch(err){
+      queueItem.status='PENDING';queueItem.lastError=err.message||'No server response; reconciliation required.';await saveQueue(queueItem);await updateQueueUI();
+      setResult('warning','SERVER RESPONSE LOST · QUEUE PRESERVED',queueItem.name+' remains saved locally. The server may already have completed the write; sync the queue to safely resolve it. Your companion entries remain available above.');
+      scannerHaptic('warning');
+    }finally{busy=false;}
   }catch(err){
-    queueItem.status='PENDING';queueItem.lastError=err.message||'No server response; reconciliation required.';await saveQueue(queueItem);await updateQueueUI();
-    setResult('warning','SERVER RESPONSE LOST · QUEUE PRESERVED',queueItem.name+' remains saved locally. The server may already have completed the write; sync the queue to safely resolve it.');
-  }finally{busy=false;byId('confirmButton').disabled=false;}
+    setResult('error','CHECK-IN NOT COMPLETED',err&&err.message?err.message:'Unexpected check-in error. Please retry. Your companion entries remain available above.');
+    scannerHaptic('warning');
+  }finally{
+    confirmSubmitting=false;
+    if(confirmButton)confirmButton.disabled=activeRecord?busy:false;
+  }
 }
 async function downloadOfflineRoster(){
   if(!navigator.onLine){setResult('error','OFFLINE','Reconnect before downloading or refreshing the offline roster.');return;}
@@ -581,16 +624,129 @@ async function useManualCandidate(){
 async function startCamera(){
   if(!authenticated){setResult('error','SCANNER NOT AUTHENTICATED','Reopen this scanner from the Apps Script launcher.');return;}
   if(cameraRunning)return;
-  if(typeof Html5Qrcode!=='function'){setResult('error','CAMERA LIBRARY UNAVAILABLE','The QR scanner library is not loaded. Reconnect and reload the scanner before the event.');return;}
+  if(typeof Html5Qrcode!=='function'){
+    setResult('error','CAMERA LIBRARY UNAVAILABLE','The QR scanning library did not load from the primary or backup CDN. Reconnect, reload the scanner, then retry.');
+    revealPhotoScanFallback('Camera library unavailable. Try the iPhone camera-photo fallback or reload while online.');
+    return;
+  }
+  const capabilityError=cameraCapabilityMessage();
+  if(capabilityError){
+    byId('scanButton').disabled=false;byId('scanButton').textContent='CAMERA NOT AVAILABLE';
+    setResult('error','BROWSER CAMERA ACCESS BLOCKED',capabilityError+'\n\n'+cameraDiagnosticText({name:'CameraApiUnavailable',message:capabilityError}));
+    revealPhotoScanFallback('Live camera access is unavailable in this browser context. You can still scan a QR photo locally.');
+    return;
+  }
   byId('scanButton').disabled=true;byId('scanButton').textContent='OPENING CAMERA…';
+  byId('photoScanButton').style.display='none';
+  byId('iosCameraHint').classList.remove('visible');
+  const scanConfig={
+    fps:8,
+    // Fit the scan box to the actual camera frame. Avoid the old forced 1:1 aspect ratio.
+    qrbox:(viewfinderWidth,viewfinderHeight)=>{
+      const edge=Math.max(80,Math.floor(Math.min(viewfinderWidth,viewfinderHeight)*0.74));
+      return {width:edge,height:edge};
+    }
+  };
+  let lastError=null;
+  const attempts=[
+    {label:'preferred rear camera',camera:{facingMode:{ideal:'environment'}}},
+    {label:'browser default camera',camera:{}}
+  ];
   try{
-    scanner=new Html5Qrcode('reader');
-    await scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:250,height:250},aspectRatio:1.0},handleQr,()=>{});
-    cameraRunning=true;byId('scanButton').textContent='CAMERA ACTIVE · READY FOR NEXT QR';byId('scanButton').disabled=true;
+    for(let i=0;i<attempts.length;i++){
+      if(scanner){try{await scanner.clear();}catch(e){}scanner=null;}
+      scanner=new Html5Qrcode('reader');
+      try{
+        await startWithInlinePlayback(()=>scanner.start(attempts[i].camera,scanConfig,handleQr,()=>{}));
+        lastError=null;
+        break;
+      }catch(err){
+        lastError=err;
+        try{await scanner.clear();}catch(e){}
+        scanner=null;
+        const errName=String(err&&err.name||'');
+        if(/NotAllowedError|SecurityError|PermissionDeniedError/.test(errName))break;
+      }
+    }
+    if(lastError)throw lastError;
+    cameraRunning=true;torchEnabled=false;byId('scanButton').textContent='CAMERA ACTIVE · READY FOR NEXT QR';byId('scanButton').disabled=true;
+    document.querySelectorAll('#reader video').forEach(prepareInlineCameraVideo);
+    const readerVideos=byId('reader').querySelectorAll('video');
+    if(isAppleMobileBrowser()&&readerVideos.length){
+      readerVideos.forEach(v=>{prepareInlineCameraVideo(v);if(v.paused){const p=v.play();if(p&&typeof p.catch==='function')p.catch(()=>{});}});
+    }
     const controls=byId('scannerControls');if(controls)controls.open=false;
+    if(window.APECScannerMobile)window.APECScannerMobile.setActiveScanControls(true);
+    byId('torchButton').disabled=false;byId('torchButton').textContent='TURN ON TORCH';
     byId('cameraHint').textContent='Camera active · Hold the QR steady inside the frame.';
+    byId('photoScanButton').style.display='none';
     sendDeviceHeartbeat();setResult('success','CAMERA READY',navigator.onLine?'Scan an attendee QR code.':'Offline queue is active; locally matched scans are provisional.');
-  }catch(err){byId('scanButton').disabled=false;byId('scanButton').textContent='RETRY CAMERA';setResult('error','CAMERA COULD NOT START',explainCameraError(err));}
+  }catch(err){
+    if(scanner){try{await scanner.clear();}catch(e){}scanner=null;}
+    cameraRunning=false;
+    byId('scanButton').disabled=false;byId('scanButton').textContent='RETRY LIVE CAMERA';
+    if(window.APECScannerMobile)window.APECScannerMobile.setActiveScanControls(false);
+    revealPhotoScanFallback(isAppleMobileBrowser()?'On iPhone, if Chrome cannot show the live preview, use the photo-scan fallback below. Open this site in the full Chrome or Safari app and allow Camera access.':'Live camera could not start. You can use the photo-scan fallback below.');
+    setResult('error','CAMERA COULD NOT START',explainCameraError(err)+'\n\n'+cameraDiagnosticText(err));
+  }
+}
+async function scanQrPhotoFallback(file){
+  if(!authenticated||!file||busy)return;
+  if(typeof Html5Qrcode!=='function'){setResult('error','QR IMAGE SCANNER UNAVAILABLE','Reconnect and reload this page, then try again.');return;}
+  const button=byId('photoScanButton');button.disabled=true;button.textContent='READING QR IMAGE…';
+  let imageScanner=null;
+  try{
+    if(scanner){try{await scanner.clear();}catch(e){}scanner=null;}
+    byId('cameraHint').textContent='Reading the selected QR image locally on this device…';
+    setResult('info','READING QR IMAGE','The selected image is processed locally. No image is uploaded.');
+    imageScanner=new Html5Qrcode('reader');
+    const result=await imageScanner.scanFile(file,true);
+    const decoded=typeof result==='string'?result:(result&&typeof result.decodedText==='string'?result.decodedText:(result&&typeof result.text==='string'?result.text:''));
+    if(!decoded)throw new Error('The selected image did not contain a readable QR code. Try a clearer photo with the entire QR and its white margin visible.');
+    try{await imageScanner.clear();}catch(e){}imageScanner=null;
+    await handleQr(decoded);
+  }catch(err){
+    if(imageScanner){try{await imageScanner.clear();}catch(e){}}
+    setResult('error','QR IMAGE NOT READ',String(err&&err.message||err)+'\nTry again with a clear, well-lit photo of the complete QR code.');
+  }finally{
+    byId('qrPhotoInput').value='';button.disabled=false;button.textContent='SCAN QR USING IPHONE CAMERA / PHOTO';
+    byId('cameraHint').textContent='Live camera is still stopped. Tap Start Live Camera Scanner to retry, or use the photo-scan fallback.';
+  }
+}
+function explainCameraError(e){
+  const name=String(e&&e.name||'');const m=String(e&&e.message||e||'Unknown camera error.');
+  if(/NotAllowedError|PermissionDeniedError|SecurityError/i.test(name+' '+m))return 'Camera permission was blocked. On iPhone, check Settings → Privacy & Security → Camera and allow Chrome or Safari. Also allow Camera when the site prompts. If this page was opened inside another app, choose Open in Browser and retry.';
+  if(/NotFoundError|DevicesNotFoundError/i.test(name+' '+m))return 'No compatible camera was found. Check that the iPhone has a working camera and retry.';
+  if(/NotReadableError|TrackStartError|AbortError/i.test(name+' '+m))return 'The camera may be in use by another app, or iOS could not initialize the camera. Close Camera/FaceTime/other scanning apps, return to this browser tab, and retry.';
+  if(/OverconstrainedError|ConstraintNotSatisfiedError/i.test(name+' '+m))return 'The requested rear-camera settings were not supported. The scanner retried with a less restrictive default camera request. If it still fails, use the photo-scan fallback.';
+  if(!navigator.mediaDevices||typeof navigator.mediaDevices.getUserMedia!=='function')return 'This browser context does not expose the camera API. Open the scanner directly in the Chrome or Safari app—not inside Google Sheets, Gmail, Viber, Messenger or another in-app browser.';
+  return 'The browser could not initialize the camera. Retry after allowing camera access, or use the photo-scan fallback. Browser detail: '+m;
+}
+async function stopCamera(){
+  if(!cameraRunning)return;
+  const stop=byId('stopCameraButton');stop.disabled=true;
+  try{
+    if(scanner&&typeof scanner.stop==='function')await scanner.stop();
+    if(scanner&&typeof scanner.clear==='function')await scanner.clear();
+    cameraRunning=false;torchEnabled=false;
+    if(window.APECScannerMobile)window.APECScannerMobile.setActiveScanControls(false);
+    byId('scanButton').style.display='block';byId('scanButton').disabled=!authenticated;byId('scanButton').textContent='START LIVE CAMERA SCANNER';
+    byId('cameraHint').textContent='Camera stopped · Tap Start Live Camera Scanner to resume.';
+    setResult('info','CAMERA STOPPED','The scanner is ready to restart. Local queue and offline roster were not changed.');
+    sendDeviceHeartbeat();
+  }catch(err){setResult('error','CAMERA COULD NOT STOP',String(err&&err.message||err)+' You may close this scanner tab if the camera indicator remains active.');}
+  finally{stop.disabled=false;}
+}
+async function toggleTorch(){
+  if(!cameraRunning||!scanner)return;
+  const button=byId('torchButton');button.disabled=true;
+  try{
+    if(typeof scanner.applyVideoConstraints!=='function')throw new Error('Torch control is not supported by this browser or camera.');
+    const next=!torchEnabled;
+    await scanner.applyVideoConstraints({advanced:[{torch:next}]});
+    torchEnabled=next;button.textContent=torchEnabled?'TURN OFF TORCH':'TURN ON TORCH';
+  }catch(err){button.textContent='TORCH NOT AVAILABLE';setResult('warning','TORCH UNAVAILABLE',String(err&&err.message||err)+' The camera scanner remains active.');}
+  finally{button.disabled=false;}
 }
 function explainCameraError(e){const m=String(e&&e.message||e);if(/NotAllowedError|Permission/i.test(m))return 'Camera permission was denied. Allow camera access for this GitHub Pages site.';if(/NotFoundError|DevicesNotFoundError/i.test(m))return 'No camera was found on this device.';if(/NotReadableError|TrackStartError/i.test(m))return 'The camera may be in use by another app. Close other camera apps and retry.';return m;}
 function getScannerDeviceId(){
@@ -609,7 +765,7 @@ async function sendDeviceHeartbeat(){
     const queue=await getQueueAll();
     const pending=queue.filter(q=>q.status==='PENDING'||q.status==='SENDING').length;
     const review=queue.filter(q=>q.status==='NEEDS_REVIEW').length;
-    const payload={deviceId:getScannerDeviceId(),scannerBuild:'V15.8.0-MOBILE-CONTROLS',networkOnline:navigator.onLine===true,cameraActive:cameraRunning,queuePending:pending,queueReview:review,rosterCount:Number(lastRosterMeta&&lastRosterMeta.count||0),rosterGeneratedAt:String(lastRosterMeta&&lastRosterMeta.generatedAt||''),lastSuccessfulCheckInAt:lastSuccessfulCheckInAt,storagePersisted:localStoragePersisted};
+    const payload={deviceId:getScannerDeviceId(),scannerBuild:'V15.10.0-IOS-CAMERA',networkOnline:navigator.onLine===true,cameraActive:cameraRunning,queuePending:pending,queueReview:review,rosterCount:Number(lastRosterMeta&&lastRosterMeta.count||0),rosterGeneratedAt:String(lastRosterMeta&&lastRosterMeta.generatedAt||''),lastSuccessfulCheckInAt:lastSuccessfulCheckInAt,storagePersisted:localStoragePersisted};
     await parentRequest('EVENT_DEVICE_HEARTBEAT','EVENT_DEVICE_HEARTBEAT_RESULT',{payload:payload},12000);
   }catch(e){/* heartbeat is monitoring-only and must never block check-in */}
   finally{heartbeatBusy=false;}
@@ -624,7 +780,7 @@ function receiveParentMessage(event){
   const data=event.data;if(!data||typeof data!=='object'||String(data.bridgeVersion||'')!==BRIDGE_VERSION)return;
   if(data.type==='EVENT_SCANNER_AUTH'){
     if(data.authenticated!==true||typeof data.scannerToken!=='string'||!data.scannerToken.startsWith('EA1.'))return;
-    authenticated=true;scannerTokenInMemory=data.scannerToken;staffName=String(data.staffName||'Entrance Staff');byId('staffLine').textContent='AUTHENTICATED SCANNER SESSION · '+staffName+' · Token held in memory only';
+    authenticated=true;scannerTokenInMemory=data.scannerToken;staffName=String(data.staffName||'Entrance Staff');byId('staffLine').textContent='AUTHENTICATED SCANNER SESSION · '+staffName+' · Token held in memory only';if(window.APECScannerMobile)window.APECScannerMobile.setActiveScanControls(false);
     getScannerDeviceId();
     byId('scanButton').disabled=false;byId('scanButton').textContent='START LIVE CAMERA SCANNER';networkStatus();initLocalState().then(()=>{networkStatus();scheduleDeviceHeartbeat();setResult('info','SCANNER CONNECTED','Download or refresh the offline roster before doors open. Keep this Apps Script launcher open.');}).catch(e=>setResult('warning','LOCAL OFFLINE STORAGE UNAVAILABLE',e.message));return;
   }
@@ -633,7 +789,7 @@ function receiveParentMessage(event){
 }
 function handshake(){
   if(!PARENT_ORIGIN){byId('staffLine').textContent='Invalid or missing Apps Script launcher origin';setResult('error','OPEN FROM APPROVED LAUNCHER','Close this tab and start the scanner from the Apps Script entrance launcher.');return;}
-  if(!BRIDGE_COMPATIBLE){setResult('error','SCANNER VERSION MISMATCH','This browser loaded an older or mismatched GitHub Pages scanner. Replace the repository root index.html and sw.js with the matching V15.6.1 files, publish GitHub Pages, clear this site’s cached data/service worker, then reopen from the Apps Script launcher. No check-in has been recorded.');return;}
+  if(!BRIDGE_COMPATIBLE){setResult('error','SCANNER VERSION MISMATCH','This browser loaded an older or mismatched GitHub Pages scanner. Replace the repository root index.html and sw.js with the matching V15.9.0 scanner files, publish GitHub Pages, clear this site’s cached data/service worker, then reopen from the Apps Script launcher. No check-in has been recorded.');return;}
   if(!window.opener||window.opener.closed){setResult('error','OPEN FROM APPS SCRIPT','This scanner must be opened from the approved Apps Script scanner launcher.');return;}
   parentPost('EVENT_SCANNER_READY',{});
   let tries=0;const timer=setInterval(()=>{if(authenticated||++tries>20||!window.opener||window.opener.closed){clearInterval(timer);return;}parentPost('EVENT_SCANNER_READY',{});},700);
@@ -641,6 +797,11 @@ function handshake(){
 async function toggleQueuePanel(){const panel=byId('queuePanel');panel.style.display=panel.style.display==='block'?'none':'block';await updateQueueUI();}
 
 byId('scanButton').addEventListener('click',startCamera);
+byId('photoScanButton').addEventListener('click',()=>byId('qrPhotoInput').click());
+byId('qrPhotoInput').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(file)scanQrPhotoFallback(file);});
+byId('activeLaneSelect').addEventListener('change',e=>setEntranceLane(e.target.value));
+byId('stopCameraButton').addEventListener('click',stopCamera);
+byId('torchButton').addEventListener('click',toggleTorch);
 byId('scannerControls').addEventListener('toggle',()=>{const summary=byId('scannerControls').querySelector('summary');if(summary)summary.setAttribute('aria-label',byId('scannerControls').open?'Hide scanner controls and offline tools':'Show scanner controls and offline tools');});
 byId('downloadRosterButton').addEventListener('click',downloadOfflineRoster);
 byId('syncQueueButton').addEventListener('click',syncOfflineQueue);
@@ -660,8 +821,9 @@ window.addEventListener('message',receiveParentMessage);
 window.addEventListener('online',()=>{networkStatus();setTimeout(()=>{if(authenticated){sendDeviceHeartbeat();syncOfflineQueue();}},1200);});
 window.addEventListener('offline',()=>{networkStatus();sendDeviceHeartbeat();});
 window.addEventListener('load',()=>{
+  if(isAppleMobileBrowser())byId('iosCameraHint').classList.add('visible');
   networkStatus();
-  if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=15.8.0',{updateViaCache:'none'}).then(reg=>reg.update().catch(()=>{})).catch(()=>{});
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=15.10.0',{updateViaCache:'none'}).then(reg=>reg.update().catch(()=>{})).catch(()=>{});
   handshake();
 });
 </script>

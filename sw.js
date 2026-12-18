@@ -1,8 +1,9 @@
 'use strict';
-const CACHE_NAME = 'apec-gala-scanner-shell-v15-8-0-mobile-controls';
-const CORE = ['./', './index.html', './manifest.webmanifest'];
+const CACHE_NAME = 'apec-gala-scanner-shell-v15-10-0-ios-camera';
+const CORE = ['./', './index.html', './manifest.webmanifest', './SCANNER_MOBILE_LAYOUT_V15_8.css', './SCANNER_MOBILE_LAYOUT_V15_8.js'];
 const OPTIONAL = ['./event-poster.jpg'];
 const QR_LIB = 'https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';
+const QR_LIB_FALLBACK = 'https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js';
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -21,10 +22,12 @@ self.addEventListener('install', event => {
         if (response.ok) await cache.put(url, response);
       } catch (e) { /* Poster is decorative; scanner remains usable without it. */ }
     }
-    try {
-      const response = await fetch(QR_LIB, {mode:'cors', cache:'reload'});
-      if (response.ok) await cache.put(QR_LIB, response);
-    } catch (e) { /* Best effort CDN pre-cache; confirm before the event. */ }
+    for (const libraryUrl of [QR_LIB, QR_LIB_FALLBACK]) {
+      try {
+        const response = await fetch(libraryUrl, {mode:'cors', cache:'reload'});
+        if (response.ok) await cache.put(libraryUrl, response);
+      } catch (e) { /* Try the alternate CDN. */ }
+    }
     await self.skipWaiting();
   })());
 });
@@ -40,7 +43,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET') return;
-  if (url.origin === self.location.origin || event.request.url === QR_LIB) {
+  if (url.origin === self.location.origin || event.request.url === QR_LIB || event.request.url === QR_LIB_FALLBACK) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       const cached = await cache.match(event.request, {ignoreSearch:true});
