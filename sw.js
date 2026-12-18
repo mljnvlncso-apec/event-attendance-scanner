@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'apec-gala-scanner-shell-v15-10-0-ios-camera';
+const CACHE_NAME = 'apec-gala-scanner-shell-v15-10-1-ios-camera-hotfix';
 const CORE = ['./', './index.html', './manifest.webmanifest', './SCANNER_MOBILE_LAYOUT_V15_8.css', './SCANNER_MOBILE_LAYOUT_V15_8.js'];
 const OPTIONAL = ['./event-poster.jpg'];
 const QR_LIB = 'https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';

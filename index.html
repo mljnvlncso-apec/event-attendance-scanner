@@ -148,9 +148,9 @@ body{background:radial-gradient(ellipse at 86% 6%,rgba(255,208,111,.17),transpar
     <div class="hint" id="queueSummary">No pending records.</div>
     <div class="queueList" id="queueList"></div>
   </section>
-  <div class="foot">APEC HOMES · APEC GALA · ENTRANCE OPERATIONS · SCANNER BUILD V15.10.0</div>
+  <div class="foot">APEC HOMES · APEC GALA · ENTRANCE OPERATIONS · SCANNER BUILD V15.10.1</div>
 </main>
-<script src="./SCANNER_MOBILE_LAYOUT_V15_8.js?v=15.10.0"></script>
+<script src="./SCANNER_MOBILE_LAYOUT_V15_8.js?v=15.10.1"></script>
 <script>
 'use strict';
 const DB_NAME = 'apec-gala-scanner-offline';
@@ -648,9 +648,11 @@ async function startCamera(){
     }
   };
   let lastError=null;
+  // html5-qrcode 2.3.8 accepts only a one-key camera selector:
+  // {facingMode:'environment'|'user'} or {deviceId:{exact:'...'}}.
+  // Do not pass {ideal:'environment'} or an empty {} camera object.
   const attempts=[
-    {label:'preferred rear camera',camera:{facingMode:{ideal:'environment'}}},
-    {label:'browser default camera',camera:{}}
+    {label:'preferred rear camera',camera:{facingMode:'environment'}}
   ];
   try{
     for(let i=0;i<attempts.length;i++){
@@ -666,6 +668,22 @@ async function startCamera(){
         scanner=null;
         const errName=String(err&&err.name||'');
         if(/NotAllowedError|SecurityError|PermissionDeniedError/.test(errName))break;
+        // If the preferred rear-facing constraint fails, enumerate devices
+        // after the permission attempt and choose a rear camera by label.
+        // If labels are unavailable, use the first enumerated device. The
+        // final facingMode:'user' fallback is still a valid one-key config.
+        if(i===0){
+          let availableCameras=[];
+          try{availableCameras=await Html5Qrcode.getCameras();}catch(enumerationError){}
+          const devices=Array.isArray(availableCameras)?availableCameras.filter(c=>c&&c.id):[];
+          const rearCamera=devices.find(c=>/back|rear|environment|world|main/i.test(String(c.label||'')));
+          const fallbackCamera=rearCamera||devices[0];
+          if(fallbackCamera){
+            attempts.push({label:rearCamera?'detected rear camera':'available camera device',camera:{deviceId:{exact:fallbackCamera.id}}});
+          }else{
+            attempts.push({label:'front camera fallback',camera:{facingMode:'user'}});
+          }
+        }
       }
     }
     if(lastError)throw lastError;
@@ -718,7 +736,7 @@ function explainCameraError(e){
   if(/NotAllowedError|PermissionDeniedError|SecurityError/i.test(name+' '+m))return 'Camera permission was blocked. On iPhone, check Settings → Privacy & Security → Camera and allow Chrome or Safari. Also allow Camera when the site prompts. If this page was opened inside another app, choose Open in Browser and retry.';
   if(/NotFoundError|DevicesNotFoundError/i.test(name+' '+m))return 'No compatible camera was found. Check that the iPhone has a working camera and retry.';
   if(/NotReadableError|TrackStartError|AbortError/i.test(name+' '+m))return 'The camera may be in use by another app, or iOS could not initialize the camera. Close Camera/FaceTime/other scanning apps, return to this browser tab, and retry.';
-  if(/OverconstrainedError|ConstraintNotSatisfiedError/i.test(name+' '+m))return 'The requested rear-camera settings were not supported. The scanner retried with a less restrictive default camera request. If it still fails, use the photo-scan fallback.';
+  if(/OverconstrainedError|ConstraintNotSatisfiedError/i.test(name+' '+m))return 'The rear camera request was not supported. The scanner also tried a detected camera device or a front-camera fallback. If it still fails, use the photo-scan fallback.';
   if(!navigator.mediaDevices||typeof navigator.mediaDevices.getUserMedia!=='function')return 'This browser context does not expose the camera API. Open the scanner directly in the Chrome or Safari app—not inside Google Sheets, Gmail, Viber, Messenger or another in-app browser.';
   return 'The browser could not initialize the camera. Retry after allowing camera access, or use the photo-scan fallback. Browser detail: '+m;
 }
@@ -765,7 +783,7 @@ async function sendDeviceHeartbeat(){
     const queue=await getQueueAll();
     const pending=queue.filter(q=>q.status==='PENDING'||q.status==='SENDING').length;
     const review=queue.filter(q=>q.status==='NEEDS_REVIEW').length;
-    const payload={deviceId:getScannerDeviceId(),scannerBuild:'V15.10.0-IOS-CAMERA',networkOnline:navigator.onLine===true,cameraActive:cameraRunning,queuePending:pending,queueReview:review,rosterCount:Number(lastRosterMeta&&lastRosterMeta.count||0),rosterGeneratedAt:String(lastRosterMeta&&lastRosterMeta.generatedAt||''),lastSuccessfulCheckInAt:lastSuccessfulCheckInAt,storagePersisted:localStoragePersisted};
+    const payload={deviceId:getScannerDeviceId(),scannerBuild:'V15.10.1-IOS-CAMERA-HOTFIX',networkOnline:navigator.onLine===true,cameraActive:cameraRunning,queuePending:pending,queueReview:review,rosterCount:Number(lastRosterMeta&&lastRosterMeta.count||0),rosterGeneratedAt:String(lastRosterMeta&&lastRosterMeta.generatedAt||''),lastSuccessfulCheckInAt:lastSuccessfulCheckInAt,storagePersisted:localStoragePersisted};
     await parentRequest('EVENT_DEVICE_HEARTBEAT','EVENT_DEVICE_HEARTBEAT_RESULT',{payload:payload},12000);
   }catch(e){/* heartbeat is monitoring-only and must never block check-in */}
   finally{heartbeatBusy=false;}
@@ -789,7 +807,7 @@ function receiveParentMessage(event){
 }
 function handshake(){
   if(!PARENT_ORIGIN){byId('staffLine').textContent='Invalid or missing Apps Script launcher origin';setResult('error','OPEN FROM APPROVED LAUNCHER','Close this tab and start the scanner from the Apps Script entrance launcher.');return;}
-  if(!BRIDGE_COMPATIBLE){setResult('error','SCANNER VERSION MISMATCH','This browser loaded an older or mismatched GitHub Pages scanner. Replace the repository root index.html and sw.js with the matching V15.9.0 scanner files, publish GitHub Pages, clear this site’s cached data/service worker, then reopen from the Apps Script launcher. No check-in has been recorded.');return;}
+  if(!BRIDGE_COMPATIBLE){setResult('error','SCANNER VERSION MISMATCH','This browser loaded an older or mismatched GitHub Pages scanner. Replace the repository root index.html and sw.js with the matching V15.10.1 scanner files, publish GitHub Pages, clear this site’s cached data/service worker, then reopen from the Apps Script launcher. No check-in has been recorded.');return;}
   if(!window.opener||window.opener.closed){setResult('error','OPEN FROM APPS SCRIPT','This scanner must be opened from the approved Apps Script scanner launcher.');return;}
   parentPost('EVENT_SCANNER_READY',{});
   let tries=0;const timer=setInterval(()=>{if(authenticated||++tries>20||!window.opener||window.opener.closed){clearInterval(timer);return;}parentPost('EVENT_SCANNER_READY',{});},700);
@@ -823,7 +841,7 @@ window.addEventListener('offline',()=>{networkStatus();sendDeviceHeartbeat();});
 window.addEventListener('load',()=>{
   if(isAppleMobileBrowser())byId('iosCameraHint').classList.add('visible');
   networkStatus();
-  if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=15.10.0',{updateViaCache:'none'}).then(reg=>reg.update().catch(()=>{})).catch(()=>{});
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=15.10.1',{updateViaCache:'none'}).then(reg=>reg.update().catch(()=>{})).catch(()=>{});
   handshake();
 });
 </script>
