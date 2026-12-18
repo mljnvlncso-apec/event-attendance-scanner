@@ -1,0 +1,255 @@
+/*
+ * APEC Gala 2026 — Responsive UI Upgrade V15.10.2
+ * Screen-only overrides. Intentionally does not alter print/pass export layouts.
+ */
+@media screen {
+  :root { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html { min-width: 320px; scroll-padding-top: 12px; }
+  body { max-width: 100%; overflow-x: clip; }
+  *, *::before, *::after { box-sizing: border-box; }
+  img, video, canvas, svg, iframe { max-width: 100%; }
+  input, select, textarea, button { max-width: 100%; }
+  button, [role="button"], input[type="button"], input[type="submit"] {
+    touch-action: manipulation;
+  }
+  button { overflow-wrap: anywhere; }
+  :focus-visible { outline: 2px solid #f5dfa0; outline-offset: 2px; }
+
+  /* HOME PORTAL */
+  .hero, .tile, .copyPanel, .venue { min-width: 0; }
+  .hero h1 { font-size: clamp(38px, 7.5vw, 78px); overflow-wrap: anywhere; }
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tile { min-height: 195px; padding: clamp(15px, 2vw, 23px); }
+  .tile h2, .tile p { overflow-wrap: anywhere; }
+  .tile .open, .copyBtn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+
+  /* CONTRACTOR RSVP + CONTRACTOR INVITATION PASS */
+  body.page-contractor .wrap { width: min(100%, 640px); }
+  body.page-contractor .card,
+  body.page-contractor #formSection,
+  body.page-contractor #qrSection,
+  body.page-contractor #notAttendingSection { min-width: 0; max-width: 100%; }
+  body.page-contractor .card { padding: clamp(15px, 3.5vw, 24px) clamp(13px, 3.2vw, 21px); }
+  body.page-contractor .event-meta { overflow-wrap: anywhere; }
+  body.page-contractor .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.page-contractor .choice { min-width: 0; min-height: 88px; display: flex; flex-direction: column; justify-content: center; }
+  body.page-contractor .choice strong,
+  body.page-contractor .choice span { overflow-wrap: anywhere; }
+  body.page-contractor input,
+  body.page-contractor select,
+  body.page-contractor textarea { min-width: 0; }
+  body.page-contractor .btn { min-height: 46px; white-space: normal; }
+  body.page-contractor .dress-code-panel,
+  body.page-contractor .dress-code-body,
+  body.page-contractor .dress-gallery { min-width: 0; max-width: 100%; }
+  body.page-contractor .dress-peg { min-width: 0; }
+  body.page-contractor #officialInvitation { width: min(100%, 500px); max-width: 100%; }
+  body.page-contractor #officialInvitation .invitation-content { min-width: 0; }
+  body.page-contractor #officialInvitation .invitation-qr { width: min(72vw, 276px); max-width: 100%; height: auto; }
+  body.page-contractor .print-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  body.page-contractor .print-actions > * { flex: 1 1 180px; min-width: 0; }
+  body.page-contractor .invite-grid,
+  body.page-contractor .invite-data,
+  body.page-contractor .invite-cell { min-width: 0; }
+
+  /* COMMITTEE RSVP + COMMITTEE PASS */
+  body.page-committee .wrap { width: min(100%, 700px); }
+  body.page-committee #formCard,
+  body.page-committee #committeeForm,
+  body.page-committee #passSection { min-width: 0; max-width: 100%; }
+  body.page-committee #formCard { padding: clamp(15px, 3.5vw, 24px) clamp(13px, 3.2vw, 22px); }
+  body.page-committee .event-meta,
+  body.page-committee .privacy-note,
+  body.page-committee .hint { overflow-wrap: anywhere; }
+  body.page-committee #committeeForm input,
+  body.page-committee #committeeForm select,
+  body.page-committee #committeeForm textarea { min-width: 0; }
+  body.page-committee .btn { min-height: 46px; white-space: normal; }
+  body.page-committee #officialCommitteePass { width: min(100%, 455px); max-width: 100%; }
+  body.page-committee #officialCommitteePass .pass-content { min-width: 0; }
+  body.page-committee #officialCommitteePass .qr-card { width: min(100%, 320px); max-width: 100%; }
+  body.page-committee #officialCommitteePass .pass-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.page-committee .pass-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.page-committee .pass-actions > * { min-width: 0; min-height: 46px; }
+
+  /* ADMIN / EVENT CONTROL CENTER */
+  body.page-admin .shell { width: min(100%, 1440px); padding: clamp(10px, 2.2vw, 22px); }
+  body.page-admin #adminApp,
+  body.page-admin .card,
+  body.page-admin .section,
+  body.page-admin .results { min-width: 0; max-width: 100%; }
+  body.page-admin .header { flex-wrap: wrap; }
+  body.page-admin .brand { min-width: 0; }
+  body.page-admin .brand h1 { font-size: clamp(22px, 2.6vw, 30px); overflow-wrap: anywhere; }
+  body.page-admin .toolbar { min-width: 0; }
+  body.page-admin .toolbar > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  body.page-admin .toolbar .typeBadge { white-space: normal; max-width: 100%; text-align: center; line-height: 1.35; }
+  body.page-admin .toolbar button { min-height: 44px; white-space: normal; max-width: 100%; }
+  body.page-admin .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); }
+  body.page-admin .metric { min-width: 0; }
+  body.page-admin .metric .value { overflow-wrap: anywhere; font-size: clamp(21px, 2.4vw, 28px); }
+  body.page-admin .searchbar { min-width: 0; flex-wrap: wrap; }
+  body.page-admin .searchbar input { flex: 1 1 220px; min-width: 0; }
+  body.page-admin .tableWrap {
+    display: block; width: 100%; max-width: 100%; min-width: 0;
+    overflow-x: auto; overflow-y: visible; overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+  }
+  body.page-admin .tableWrap table { width: max-content; min-width: 670px; max-width: none; }
+  body.page-admin .tableWrap th,
+  body.page-admin .tableWrap td { overflow-wrap: anywhere; }
+  body.page-admin .barChart,
+  body.page-admin .analyticsGrid,
+  body.page-admin .detailGrid { min-width: 0; }
+  body.page-admin .barRow { min-width: 0; }
+  body.page-admin .barRow > * { min-width: 0; overflow-wrap: anywhere; }
+  body.page-admin .modal { padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); }
+  body.page-admin .modalCard { width: min(100%, 670px); max-width: 100%; max-height: calc(100dvh - 20px); overflow: auto; }
+
+  /* APPS SCRIPT SCANNER LAUNCHER */
+  body.page-launcher .card { width: min(100%, 520px); min-width: 0; padding: clamp(16px, 4vw, 26px); }
+  body.page-launcher .venue,
+  body.page-launcher .note,
+  body.page-launcher #status { overflow-wrap: anywhere; }
+  body.page-launcher input { min-height: 48px; font-size: 16px; }
+  body.page-launcher button { min-height: 48px; white-space: normal; }
+
+  /* GITHUB PAGES ENTRANCE SCANNER */
+  body.page-scanner .app { width: min(100%, 900px); max-width: 900px; min-width: 0; }
+  body.page-scanner .app > *,
+  body.page-scanner .panel,
+  body.page-scanner #groupPanel,
+  body.page-scanner #result { min-width: 0; max-width: 100%; }
+  body.page-scanner .venue { display: block; max-width: 100%; overflow-wrap: anywhere; }
+  body.page-scanner .toolbar,
+  body.page-scanner .laneButtons,
+  body.page-scanner .activeScanControls { min-width: 0; }
+  body.page-scanner .scannerControlsSummary { min-width: 0; white-space: normal; }
+  body.page-scanner .controlsSummaryMeta { white-space: normal; flex-wrap: wrap; justify-content: flex-end; }
+  body.page-scanner .person,
+  body.page-scanner .comp-row,
+  body.page-scanner .searchrow { min-width: 0; max-width: 100%; }
+  body.page-scanner #reader { width: 100%; max-width: 100%; overflow: hidden; }
+  body.page-scanner #reader video { display: block; width: 100% !important; max-width: 100% !important; object-fit: contain !important; }
+  body.page-scanner .foot { overflow-wrap: anywhere; line-height: 1.5; }
+
+  @media (min-width: 601px) and (max-width: 1100px) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    body.page-admin .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    body.page-scanner #reader { min-height: clamp(260px, 38svh, 430px); }
+    body.page-scanner #reader video { max-height: 46svh; }
+  }
+
+  @media (max-width: 600px) {
+    body { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .tile { min-height: 170px; padding: 15px 12px; }
+    .tile .icon { font-size: 29px; margin-bottom: 8px; }
+    .tile h2 { font-size: 18px; }
+    .tile p { font-size: 11px; }
+
+    body.page-contractor .wrap,
+    body.page-committee .wrap { width: 100%; }
+    body.page-contractor .card,
+    body.page-committee #formCard { border-radius: 14px; }
+    body.page-contractor h1,
+    body.page-committee h1 { font-size: clamp(31px, 9vw, 43px); }
+    body.page-contractor .brand,
+    body.page-committee .brand { letter-spacing: 1.8px; font-size: 9px; }
+    body.page-contractor .edition,
+    body.page-committee .edition { font-size: 10px; letter-spacing: 1.5px; }
+    body.page-contractor .event-meta,
+    body.page-committee .event-meta { font-size: 11px; line-height: 1.55; }
+    body.page-contractor .intro,
+    body.page-committee .intro { font-size: 12px; }
+    body.page-contractor input,
+    body.page-contractor select,
+    body.page-contractor textarea,
+    body.page-committee #committeeForm input,
+    body.page-committee #committeeForm select,
+    body.page-committee #committeeForm textarea { font-size: 16px; }
+    body.page-contractor .choices { gap: 8px; }
+    body.page-contractor .choice { padding: 11px 8px; min-height: 82px; }
+    body.page-contractor .choice strong { font-size: 15px; }
+    body.page-contractor .label-translation { font-size: 9px; }
+    body.page-contractor .dress-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    body.page-contractor .dress-peg span { font-size: 8px; }
+    body.page-contractor #officialInvitation .invitation-frame { padding: 9px; }
+    body.page-contractor #officialInvitation .invitation-content { padding: 13px 10px; }
+    body.page-contractor #officialInvitation .invitation-qr { width: min(76vw, 260px); }
+    body.page-contractor .print-actions { flex-direction: column; }
+    body.page-contractor .print-actions > * { flex: 1 1 auto; width: 100%; }
+
+    body.page-committee #officialCommitteePass { padding: 10px; }
+    body.page-committee #officialCommitteePass .pass-title { font-size: clamp(30px, 9vw, 38px); }
+    body.page-committee #officialCommitteePass .pass-name { font-size: clamp(18px, 6vw, 21px); }
+    body.page-committee #officialCommitteePass .qr-card { width: min(100%, 280px); padding: 7px; }
+    body.page-committee .pass-actions { grid-template-columns: 1fr; }
+    body.page-committee .pass-actions > * { width: 100%; }
+
+    body.page-admin .shell { padding: 10px; }
+    body.page-admin .header { align-items: stretch; gap: 10px; }
+    body.page-admin .header > * { min-width: 0; max-width: 100%; }
+    body.page-admin .brand h1 { font-size: 23px; }
+    body.page-admin .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    body.page-admin .metric { padding: 10px; }
+    body.page-admin .metric .label { font-size: 9px; line-height: 1.35; }
+    body.page-admin .metric .value { font-size: 22px; }
+    body.page-admin .toolbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    body.page-admin .toolbar button { width: 100%; min-width: 0; padding: 10px 8px; font-size: 10px; }
+    body.page-admin .searchbar { display: grid; grid-template-columns: 1fr; }
+    body.page-admin .searchbar input { width: 100%; min-width: 0; }
+    body.page-admin .tableWrap { border-radius: 8px; }
+    body.page-admin .barRow { grid-template-columns: minmax(76px, 95px) minmax(0, 1fr) 32px; gap: 6px; }
+    body.page-admin .modalCard { padding: 13px; }
+
+    body.page-launcher { padding: max(10px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }
+    body.page-launcher .card { padding: 18px 14px; border-radius: 15px; }
+    body.page-launcher .event { font-size: clamp(24px, 8vw, 30px); }
+
+    body.page-scanner { padding: max(5px, env(safe-area-inset-top)) max(7px, env(safe-area-inset-right)) max(7px, env(safe-area-inset-bottom)) max(7px, env(safe-area-inset-left)); }
+    body.page-scanner .app { padding: 11px 11px 13px; border-radius: 14px; }
+    body.page-scanner .venue { display: block !important; margin: 7px auto; padding: 7px 8px; font-size: 9px; line-height: 1.35; }
+    body.page-scanner .mapLink { display: inline-block; margin-top: 4px; }
+    body.page-scanner .toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    body.page-scanner .toolbar button { min-height: 44px; padding: 10px 7px; font-size: 10px; white-space: normal; }
+    body.page-scanner .laneButtons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body.page-scanner .laneButtons button { min-height: 44px; font-size: 10px; }
+    body.page-scanner .activeScanControls { grid-template-columns: minmax(0, 1fr) minmax(88px, .7fr); }
+    body.page-scanner .activeScanControls select { grid-column: 1 / -1; width: 100%; min-height: 44px; font-size: 15px; }
+    body.page-scanner .activeScanControls button { min-height: 44px; min-width: 0; width: 100%; white-space: normal; }
+    body.page-scanner .scannerControlsSummary { align-items: flex-start; flex-wrap: wrap; gap: 7px; min-height: 44px; }
+    body.page-scanner .controlsSummaryMeta { justify-content: flex-start; }
+    body.page-scanner #reader { min-height: clamp(210px, 34svh, 310px); max-height: 42svh; }
+    body.page-scanner #reader video { max-height: 42svh; }
+    body.page-scanner #confirmButton { min-height: 48px; }
+    body.page-scanner .person { padding: 10px; }
+    body.page-scanner .person strong { font-size: 16px; }
+    body.page-scanner .foot { font-size: 8px; letter-spacing: 1px; }
+  }
+
+  @media (max-width: 380px) {
+    .grid { grid-template-columns: 1fr; }
+    body.page-contractor .choices { grid-template-columns: 1fr 1fr; }
+    body.page-contractor .dress-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body.page-scanner .app { padding-left: 9px; padding-right: 9px; }
+    body.page-scanner .scannerControlsSummary { font-size: 8px; letter-spacing: .25px; }
+    body.page-scanner .controlsSummaryMeta { font-size: 8px; }
+    body.page-scanner .activeScanControls { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (orientation: landscape) and (max-height: 520px) {
+    body.page-scanner { padding-top: max(4px, env(safe-area-inset-top)); }
+    body.page-scanner .app { max-width: 1100px; }
+    body.page-scanner header { margin-bottom: 3px; }
+    body.page-scanner .poster { width: 30px; height: 44px; margin-bottom: 3px; }
+    body.page-scanner .event { font-size: 22px; margin: 1px 0; }
+    body.page-scanner .venue { margin: 4px auto; padding: 5px 7px; }
+    body.page-scanner #reader { min-height: 170px; max-height: 52svh; }
+    body.page-scanner #reader video { max-height: 52svh; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  }
+}

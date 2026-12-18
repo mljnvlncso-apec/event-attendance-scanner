@@ -1,6 +1,6 @@
 'use strict';
-const CACHE_NAME = 'apec-gala-scanner-shell-v15-10-1-ios-camera-hotfix';
-const CORE = ['./', './index.html', './manifest.webmanifest', './SCANNER_MOBILE_LAYOUT_V15_8.css', './SCANNER_MOBILE_LAYOUT_V15_8.js'];
+const CACHE_NAME = 'apec-gala-scanner-shell-v15-10-2-responsive-camera-hotfix';
+const CORE = ['./', './index.html', './manifest.webmanifest', './SCANNER_MOBILE_LAYOUT_V15_8.css', './SCANNER_MOBILE_LAYOUT_V15_8.js', './RESPONSIVE_UPGRADE_V15_10_2.css'];
 const OPTIONAL = ['./event-poster.jpg'];
 const QR_LIB = 'https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';
 const QR_LIB_FALLBACK = 'https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js';

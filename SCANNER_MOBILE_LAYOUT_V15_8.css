@@ -1,0 +1,84 @@
+/* APEC Gala Entrance Scanner — external mobile-first layout V15.9.0 */
+.scannerControls{margin:10px 0 9px;padding:0;overflow:hidden;background:rgba(214,173,87,.045)}
+    .scannerControlsSummary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;padding:13px 14px;min-height:44px;color:var(--gold2);font-size:10px;font-weight:900;letter-spacing:.8px;cursor:pointer;user-select:none}
+    .scannerControlsSummary::-webkit-details-marker{display:none}
+    .scannerControlsSummary::marker{content:""}
+    .controlsSummaryMeta{display:flex;align-items:center;gap:10px;color:#d9c28f;font-size:9px;white-space:nowrap}
+    .controlsChevron{display:inline-grid;place-items:center;width:22px;height:22px;border:1px solid rgba(214,173,87,.35);border-radius:50%;font-size:13px;transition:transform .18s ease}
+    .scannerControls[open] .controlsChevron{transform:rotate(180deg)}
+    .scannerControlsSummary:focus-visible{outline:2px solid var(--gold2);outline-offset:-3px;border-radius:9px}
+    .scannerControlsBody{padding:0 11px 11px;border-top:1px solid rgba(214,173,87,.14)}
+    .scannerControlsBody .laneBox{margin-top:10px}
+    .scannerControlsBody .toolbar{margin-top:9px}
+    .offlineInfoCompact{margin-top:8px;padding:8px 9px;border-radius:8px;background:rgba(2,10,27,.4);border:1px solid rgba(214,173,87,.12);overflow-wrap:anywhere}
+    .quickStart{margin-top:8px;min-height:48px;font-size:11px}
+    .cameraHint{margin:6px 2px 0;text-align:center;color:var(--muted);font-size:10px;line-height:1.35}
+    #reader{position:relative;min-height:230px;margin-top:8px;max-width:100%;overflow:hidden;contain:layout paint;border-radius:12px}
+    #reader video{display:block;width:100%!important;max-width:100%;max-height:42svh;object-fit:cover}
+    #reader canvas{max-width:100%}
+    #groupPanel{margin-top:9px;scroll-margin-top:8px}
+    #result{margin-top:9px}
+    @media(max-width:600px){
+      body{padding:5px 7px;min-height:100svh}
+      .app{padding:9px 10px 11px;border-radius:14px;min-height:calc(100svh - 10px)}
+      header{margin-bottom:4px}
+      .poster{width:34px;height:50px;margin:0 auto 4px}
+      .brand{font-size:8px;letter-spacing:1.8px}
+      .event{font-size:23px;margin:2px 0}
+      .brandTagline{font-size:8px;letter-spacing:1.3px;margin:2px 0}
+      .subtitle{font-size:9px;letter-spacing:.4px}
+      .venue{display:none}
+      .staff,.network,.notice{margin-top:5px;padding:6px 8px;font-size:9px;line-height:1.3}
+      .scannerControls{margin:7px 0 7px}
+      .scannerControlsSummary{min-height:40px;padding:10px 11px;font-size:9px;letter-spacing:.55px}
+      .controlsSummaryMeta{font-size:8px;gap:7px}
+      .scannerControlsBody{padding:0 8px 9px}
+      .laneBox{padding:8px;margin-top:8px}
+      .laneButtons{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+      .laneButtons button{min-height:36px;padding:8px 4px;font-size:9px}
+      .toolbar{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+      .toolbar button{min-height:40px;padding:9px 6px;font-size:9px;line-height:1.2}
+      .quickStart{min-height:44px;margin-top:6px;padding:11px 9px;font-size:10px}
+      .cameraHint{font-size:9px;margin-top:4px}
+      #reader{min-height:clamp(190px,29svh,270px);max-height:39svh;margin-top:6px}
+      #reader video{max-height:39svh}
+      #groupPanel{padding:10px;margin-top:7px}
+      #groupTitle{font-size:17px}
+      #groupPanel .person{padding:9px;margin-top:6px}
+      #groupPanel .person strong{font-size:16px}
+      #groupPanel button{min-height:40px;padding:10px}
+      #result{min-height:58px;padding:10px;margin-top:7px}
+      #result .title{font-size:16px}
+      #result .detail{font-size:11px}
+      #manualFallback{margin-top:8px;padding:10px}
+      .foot{font-size:8px;letter-spacing:1.2px;margin-top:10px}
+    }
+    @media(max-width:380px){
+      .controlsSummaryMeta{gap:4px}
+      .scannerControlsSummary{letter-spacing:.25px}
+      #reader{min-height:190px}
+    }
+    @media(prefers-reduced-motion:reduce){.controlsChevron{transition:none}}
+
+/* V15.9 additions: active scan lane/stop/torch controls and bounded companion rows. */
+.activeScanControls{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px;align-items:end;margin:8px 0 7px;padding:9px;border:1px solid rgba(214,173,87,.26);border-radius:10px;background:rgba(214,173,87,.07)}
+.activeScanControls[hidden]{display:none!important}
+.activeScanControls label{grid-column:1/-1;margin:0 0 1px;color:var(--gold2);font-size:9px;letter-spacing:.8px}
+.activeScanControls select{min-width:0;min-height:40px;padding:9px 10px;font-size:11px}
+.activeScanControls button{width:auto;min-width:82px;min-height:40px;padding:8px 10px;font-size:9px;white-space:nowrap}
+.activeScanControls button.danger{background:#692e33;color:#fff1eb;border-color:#a75b5e}
+.laneRecoveryButton{display:inline-flex;align-self:flex-start;width:auto;max-width:100%;margin-top:9px;padding:9px 12px;background:linear-gradient(110deg,#9e7228,#e4bf68 48%,#b98736);color:#10182a;border:1px solid #f2d58c;border-radius:8px;font-size:10px;font-weight:900;letter-spacing:.35px}
+#companionRows{max-height:150px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-right:3px}
+#companionRows .comp-row{max-width:100%}
+#companionRows .comp-row input{min-width:0}
+#groupPanel{scroll-margin-top:10px}
+@media(max-width:600px){
+  .activeScanControls{grid-template-columns:minmax(0,1fr) minmax(94px,.7fr);gap:6px;padding:8px}
+  .activeScanControls select{grid-column:1/-1;width:100%;min-height:38px}
+  .activeScanControls button{width:100%;min-width:0;min-height:38px;font-size:9px}
+  #companionRows{max-height:118px}
+  #confirmButton{position:sticky;bottom:5px;z-index:2;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+  .laneRecoveryButton{width:100%;justify-content:center;min-height:40px}
+}
+@media(max-width:360px){.activeScanControls{grid-template-columns:1fr 1fr}.activeScanControls button{padding:8px 5px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){#groupPanel,.laneRecoveryButton{scroll-behavior:auto!important;transition:none!important}}
